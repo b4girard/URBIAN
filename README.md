@@ -51,9 +51,3 @@ O projeto obteve as seguintes avaliações durante seu desenvolvimento:
 | 1º trimestre | 9,5 |
 | 2º trimestre | 10,0 |
 | 3º trimestre | 10,0 |
-
-### Repositório original
-
-O desenvolvimento original do projeto está disponível na organização acadêmica:
-
-[NI2026-Projeto-Final/projeto-urbian](https://github.com/NI2026-Projeto-Final/projeto-urbian)
