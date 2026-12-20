@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Sistema{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/components/buttons.css' %}">
+    <link rel="stylesheet" href="{% static 'css/components/modal.css' %}">
+    <link rel="stylesheet" href="{% static 'css/components/forms.css' %}">
+    <link rel="stylesheet" href="{% static 'css/components/fotos.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% block content %}{% endblock %}
+
+    <script src="{% static 'js/login.js' %}"></script>
+    <script src="{% static 'js/modal.js' %}"></script>
+    <script src="{% static 'js/busca.js' %}"></script>
+    <script src="{% static 'js/fotos.js' %}"></script>
+    <script src="{% static 'js/formatacao.js' %}"></script>
+
+    {% if messages %}
+    <div id="django-messages" hidden>
+        {% for message in messages %}
+        <div class="django-message" data-tags="{{ message.tags }}" data-text="{{ message }}"></div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block extra_js %}{% endblock %}
+
+    <div class="modal-overlay" id="app-modal">
+        <div class="modal">
+            <h2 class="modal__title" id="app-modal-titulo">Confirmar ação</h2>
+            <p class="modal__text" id="app-modal-texto">Tem certeza?</p>
+            <div class="modal__actions">
+                <button type="button" class="btn btn--ghost" id="app-modal-cancelar">Cancelar</button>
+                <button type="button" class="btn btn--solid" id="app-modal-confirmar">Confirmar</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<section class="panel{% if aba_ativa == 'arquivo_morto' %} is-active{% endif %}" id="tab-arquivo_morto">
+    <h1 class="panel__title">Arquivo morto</h1>
+    <p class="panel__subtitle">Usuários excluídos, guardados para auditoria.</p>
+
+    <div class="card">
+        <input type="search" class="search" placeholder="Buscar no arquivo morto..." data-busca-tabela="tabela-arquivo">
+        <table class="adm-table" id="tabela-arquivo">
+            <thead>
+            <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Tipo</th>
+                <th>Data de exclusão</th>
+                <th>Excluido por</th>
+                <th>Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for item in arquivo_lista %}
+            <tr>
+                <td>{{ item.usuario.nome }}</td>
+                <td>{{ item.usuario.e_mail }}</td>
+                <td>{{ item.tipo }}</td>
+                <td>{{ item.usuario.data_exclusao|date:"d/m/Y H:i" }}</td>
+                <td>{{ item.usuario.excluido_por.nome|default:"—" }}</td>
+                <td>
+                    <a class="btn btn--sm btn--ghost" href="{% url 'ver_usuario' item.usuario.id_usuario %}">Ver perfil</a>
+                    <form method="POST" action="{% url 'restaurar_usuario' item.usuario.id_usuario %}"
+                          style="display:inline;"
+                          data-confirmar="true"
+                          data-confirmar-titulo="Restaurar usuário"
+                          data-confirmar-texto="{{ item.usuario.nome }} voltará a ser um usuário ativo do sistema. Deseja continuar?">
+                        {% csrf_token %}
+                        <button class="btn btn--sm btn--ghost" type="submit">Restaurar</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">O arquivo morto está vazio.</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>

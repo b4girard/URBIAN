@@ -1,0 +1,60 @@
+<section class="panel{% if aba_ativa == 'cadastro_usuario' %} is-active{% endif %}" id="tab-cadastro_usuario">
+    <h1 class="panel__title">Cadastro de usuários</h1>
+
+    <div class="card card--form">
+        <form method="POST" action="{% url 'cadastro_usuario' %}">
+            {% csrf_token %}
+
+            <div class="field">
+                <label class="field__label">{{ form.tipo_usuario.label }}</label>
+                {{ form.tipo_usuario }}
+                {% if form.tipo_usuario.errors %}
+                <div class="field__error">{{ form.tipo_usuario.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label class="field__label">{{ form.nome.label }}</label>
+                    {{ form.nome }}
+                    {% if form.nome.errors %}
+                    <div class="field__error">{{ form.nome.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field__label" for="{{ form.cpf.id_for_label }}">{{ form.cpf.label }}</label>
+                    {{ form.cpf }}
+                    {% if form.cpf.errors %}
+                    <div class="field__error">{{ form.cpf.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label class="field__label">{{ form.e_mail.label }}</label>
+                    {{ form.e_mail }}
+                    {% if form.e_mail.errors %}
+                    <div class="field__error">{{ form.e_mail.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field__label">{{ form.telefone.label }}</label>
+                    {{ form.telefone }}
+                    {% if form.telefone.errors %}
+                    <div class="field__error">{{ form.telefone.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="field" id="grupo_regiao_atuacao" style="display:none;">
+                <label class="field__label">{{ form.regiao_atuacao.label }}</label>
+                {{ form.regiao_atuacao }}
+                {% if form.regiao_atuacao.errors %}
+                <div class="field__error">{{ form.regiao_atuacao.errors }}</div>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn--solid">Cadastrar usuário</button>
+        </form>
+    </div>
+</section>

@@ -1,0 +1,70 @@
+<section class="panel{% if aba_ativa == 'servicos' %} is-active{% endif %}" id="tab-servicos">
+    <h1 class="panel__title">Meus serviços</h1>
+    <p class="panel__subtitle">Os serviços que você aceitou fazer. Ao finalizar, o síndico confirma a conclusão.</p>
+
+    <div class="card">
+        {% if meus_servicos %}
+        <div style="overflow-x: auto;">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Serviço</th>
+                    <th>Condomínio</th>
+                    <th>Valor</th>
+                    <th>Prazo</th>
+                    <th>Início</th>
+                    <th>Status</th>
+                    <th>Avaliação</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sv in meus_servicos %}
+                <tr>
+                    <td>{{ sv.orcamento.solicitacao.titulo }}</td>
+                    <td>{{ sv.orcamento.solicitacao.condominio.nome }}</td>
+                    <td>R$ {{ sv.orcamento.valor|floatformat:2 }}</td>
+                    <td>{{ sv.orcamento.prazo_dias }} dia(s)</td>
+                    <td>{{ sv.data_inicio|date:"d/m/Y" }}</td>
+                    <td>
+                        {% if sv.status == 'concluido' %}
+                        <span class="badge badge--green">Concluído</span>
+                        {% elif sv.status == 'aguardando' %}
+                        <span class="badge badge--yellow">Aguardando confirmação do síndico</span>
+                        {% else %}
+                        <span class="badge badge--blue">Em andamento</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if sv.avaliacao %}
+                        <span class="badge badge--green">Avaliado</span>
+                        {% else %}
+                        —
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <a href="{% url 'chat_conversa' sv.id_servico %}?de=servicos"
+                               class="btn btn--sm btn--ghost">{% if sv.status == 'concluido' %}Ver conversa{% else %}Conversar{% endif %}</a>
+
+                            {% if sv.status == 'em_andamento' %}
+                            <form method="POST" action="{% url 'prestador_concluir_servico' sv.id_servico %}"
+                                  data-confirmar="true"
+                                  data-confirmar-titulo="Marcar como finalizado"
+                                  data-confirmar-texto="Marcar este serviço como finalizado? O síndico precisará confirmar a conclusão. A conversa continua aberta até lá.">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn--sm btn--solid">Marcar como finalizado</button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% else %}
+        <p>Você ainda não tem serviços. Quando um síndico aceitar um orçamento seu, ele aparece aqui.</p>
+        {% endif %}
+    </div>
+</section>

@@ -1,0 +1,8 @@
+/*Filtros de usuários*/
+
+.adm-filtros {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}

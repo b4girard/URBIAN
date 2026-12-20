@@ -1,0 +1,27 @@
+{% load static %}
+{% if mostrar_conversas %}
+<link rel="stylesheet" href="{% static 'css/components/conversas.css' %}">
+
+<section class="panel{% if aba_ativa == 'conversas' %} is-active{% endif %}" id="tab-conversas">
+    <h1 class="panel__title">Conversas</h1>
+    <p class="panel__subtitle">Conversas de serviços em andamento e o histórico das encerradas.</p>
+
+    <h2 class="conv__secao">Em andamento <span class="conv__contagem">{{ conversas_abertas|length }}</span></h2>
+    <div class="card conv__lista">
+        {% for c in conversas_abertas %}
+        {% include "portal/comum/conversa_item.html" %}
+        {% empty %}
+        <p class="chat__vazio">Nenhuma conversa em andamento. Elas começam pelo botão Conversar, na lista de serviços.</p>
+        {% endfor %}
+    </div>
+
+    <h2 class="conv__secao">Histórico <span class="conv__contagem">{{ conversas_encerradas|length }}</span></h2>
+    <div class="card conv__lista">
+        {% for c in conversas_encerradas %}
+        {% include "portal/comum/conversa_item.html" %}
+        {% empty %}
+        <p class="chat__vazio">Nenhuma conversa encerrada ainda.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}

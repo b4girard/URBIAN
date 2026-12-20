@@ -1,0 +1,92 @@
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.chips__rotulo {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #8a7a7a;
+    margin-right: 4px;
+}
+
+.chip {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: #f6ecec;
+    color: #652424;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.chip--alerta {
+    background: #fdf1e3;
+    color: #6b4a1f;
+}
+
+.vazio {
+    text-align: center;
+    padding: 40px 20px 32px;
+}
+
+.vazio__icone {
+    color: #c9a3a3;
+    margin-bottom: 12px;
+}
+
+.vazio h3 {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+    color: #652424;
+}
+
+.vazio p {
+    margin: 0 auto 20px;
+    max-width: 440px;
+    line-height: 1.55;
+    color: #6b6060;
+}
+.categorias-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.categoria-opcao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid #eadada;
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.categoria-opcao:hover {
+    border-color: #652424;
+}
+
+.categoria-opcao input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex: 0 0 auto;
+    accent-color: #652424;
+}
+
+.categoria-opcao:has(input:checked) {
+    background: #f6ecec;
+    border-color: #652424;
+    color: #652424;
+    font-weight: 700;
+}

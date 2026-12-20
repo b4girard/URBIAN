@@ -1,0 +1,42 @@
+{% if mostrar_favoritos %}
+<section class="panel{% if aba_ativa == 'favoritos' %} is-active{% endif %}" id="tab-favoritos">
+    <h1 class="panel__title">Favoritos</h1>
+    <p class="panel__subtitle">Prestadores que você marcou para encontrar rápido.</p>
+
+    {% if favoritos_lista %}
+    <div class="prestadores-grid">
+        {% for p in favoritos_lista %}
+        <article class="prestador-card">
+            {% if p.usuario.foto %}
+            <img class="prestador-card__foto" src="{{ p.usuario.foto.url }}" alt="Foto de {{ p.usuario.nome }}" loading="lazy">
+            {% else %}
+            <span class="prestador-card__foto prestador-card__foto--inicial">{{ p.usuario.nome|first|upper }}</span>
+            {% endif %}
+            <h3 class="prestador-card__nome">{{ p.usuario.nome }}</h3>
+            <p class="prestador-card__servicos">
+                {% for cp in p.categorias.all %}{{ cp.categoria.nome }}{% if not forloop.last %}, {% endif %}{% empty %}Serviços gerais{% endfor %}
+            </p>
+            {% if p.regiao_atuacao %}
+            <p class="prestador-card__regiao">{{ p.regiao_atuacao }}</p>
+            {% endif %}
+
+            <div class="prestador-card__acoes">
+                <a class="btn btn--sm btn--ghost" href="{% url 'sindico_perfil_prestador' p.pk %}?de=favoritos">Ver perfil</a>
+                <a class="btn btn--sm btn--solid" href="{% url 'sindico_solicitar_prestador' p.pk %}">Solicitar orçamento</a>
+            </div>
+
+            <form method="POST" action="{% url 'sindico_favoritar' p.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{% url 'sindico_favoritos' %}">
+                <button type="submit" class="btn btn--sm btn--ghost">Remover dos favoritos</button>
+            </form>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card">
+        <p class="chat__vazio">Você ainda não tem favoritos. Abra o perfil de um prestador e clique em Adicionar aos favoritos.</p>
+    </div>
+    {% endif %}
+</section>
+{% endif %}

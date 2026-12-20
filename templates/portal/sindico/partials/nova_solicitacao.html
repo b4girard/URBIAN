@@ -1,0 +1,83 @@
+<section class="panel{% if aba_ativa == 'nova_solicitacao' %} is-active{% endif %}" id="tab-nova_solicitacao">
+    <h1 class="panel__title">Nova solicitação</h1>
+    {% if prestador_destino %}
+    <p class="panel__subtitle">Peça um orçamento diretamente a {{ prestador_destino.usuario.nome }}.</p>
+    {% else %}
+    <p class="panel__subtitle">Peça um serviço para o seu condomínio. Os prestadores da categoria escolhida poderão enviar orçamentos.</p>
+    {% endif %}
+
+    <div class="card card--form">
+        {% if condominios %}
+        <form method="POST" action="{% url 'sindico_criar_solicitacao' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if prestador_destino %}
+            <input type="hidden" name="prestador_destino" value="{{ prestador_destino.pk }}">
+            <div class="field">
+                <label class="field__label">Enviar para</label>
+                <p>
+                    <span class="badge badge--blue">{{ prestador_destino.usuario.nome }}</span>
+                    Somente este prestador vai receber a solicitação.
+                    <a href="{% url 'portal_sindico' %}?aba=nova_solicitacao">Enviar para todos os prestadores da categoria</a>
+                </p>
+            </div>
+            {% endif %}
+
+            <div class="field-row">
+                <div class="field">
+                    <label class="field__label">{{ solicitacao_form.condominio.label }}</label>
+                    {{ solicitacao_form.condominio }}
+                    {% if solicitacao_form.condominio.errors %}
+                    <div class="field__error">{{ solicitacao_form.condominio.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field__label">{{ solicitacao_form.categoria.label }}</label>
+                    {{ solicitacao_form.categoria }}
+                    {% if solicitacao_form.categoria.errors %}
+                    <div class="field__error">{{ solicitacao_form.categoria.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="field__label">{{ solicitacao_form.titulo.label }}</label>
+                {{ solicitacao_form.titulo }}
+                {% if solicitacao_form.titulo.errors %}
+                <div class="field__error">{{ solicitacao_form.titulo.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="field">
+                <label class="field__label">{{ solicitacao_form.descricao.label }}</label>
+                {{ solicitacao_form.descricao }}
+                {% if solicitacao_form.descricao.errors %}
+                <div class="field__error">{{ solicitacao_form.descricao.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="field">
+                <label class="field__label">{{ solicitacao_form.prazo_desejado.label }}</label>
+                {{ solicitacao_form.prazo_desejado }}
+                {% if solicitacao_form.prazo_desejado.errors %}
+                <div class="field__error">{{ solicitacao_form.prazo_desejado.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="field">
+                <label class="field__label">Fotos do problema (opcional)</label>
+                <input type="file" name="fotos" class="form-control"
+                       accept="image/jpeg,image/png,image/webp" multiple>
+                <small class="field__hint">Até {{ max_fotos_solicitacao }} fotos (JPG, PNG ou WEBP, máx. 5 MB cada). Dá para escolher várias de uma vez.</small>
+                {% for erro in erros_fotos %}
+                <div class="field__error">{{ erro }}</div>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn--solid">{% if prestador_destino %}Solicitar orçamento{% else %}Criar solicitação{% endif %}</button>
+        </form>
+        {% else %}
+        <p>Você ainda não tem condomínios vinculados. Peça ao administrador para cadastrar o seu condomínio.</p>
+        {% endif %}
+    </div>
+</section>

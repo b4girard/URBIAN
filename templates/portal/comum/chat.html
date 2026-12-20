@@ -1,0 +1,86 @@
+{% load static %}
+{% if conversa %}
+<link rel="stylesheet" href="{% static 'css/components/chat.css' %}">
+
+<section class="panel{% if aba_ativa == 'chat' %} is-active{% endif %}" id="tab-chat">
+    <h1 class="panel__title">Conversa com {{ outro.nome }}</h1>
+    <p class="panel__subtitle">
+        <a href="{{ url_voltar }}">&larr; Voltar para {{ rotulo_voltar }}</a>
+    </p>
+
+    <div class="card chat" id="chat"
+         data-conversa="{{ conversa.id_conversa }}"
+         data-aberta="{% if conversa.aberta %}1{% else %}0{% endif %}">
+
+        <div class="chat__topo">
+            <a class="chat__pessoa" title="Ver perfil" href="{% if papel == 'prestador' %}{% url 'chat_perfil_sindico' servico_chat.id_servico %}{% else %}{% url 'sindico_perfil_prestador' outro.id_usuario %}?de=chat&servico={{ servico_chat.id_servico }}{% endif %}">
+                {% if outro.foto %}
+                <img class="chat__avatar chat__avatar--foto" src="{{ outro.foto.url }}" alt="Foto de {{ outro.nome }}">
+                {% else %}
+                <span class="chat__avatar">{{ outro.nome|slice:":1"|upper }}</span>
+                {% endif %}
+                <div>
+                    <strong>{{ outro.nome }}</strong>
+                    <span class="chat__sub">{{ servico_chat.orcamento.solicitacao.titulo }} · {{ servico_chat.orcamento.solicitacao.condominio.nome }}</span>
+                </div>
+            </a>
+            {% if conversa.aberta %}
+            <span class="badge badge--green">Aberta</span>
+            {% else %}
+            <span class="badge badge--gray">Encerrada</span>
+            {% endif %}
+        </div>
+
+        <div class="chat__mensagens" id="chat-mensagens">
+            {% for m in mensagens_chat %}
+            {% if m.proposta_id %}
+            {% include "agenda/cartao.html" with p=m.proposta %}
+            {% else %}
+            <div class="chat__msg{% if m.autor_id == usuario.id_usuario %} chat__msg--minha{% endif %}">
+                <span class="chat__autor">{{ m.autor.nome }}</span>
+                <p class="chat__texto">{{ m.texto|linebreaksbr }}</p>
+                <span class="chat__hora">{{ m.data_envio|date:"d/m H:i" }}</span>
+            </div>
+            {% endif %}
+            {% empty %}
+            <p class="chat__vazio" id="chat-vazio">Nenhuma mensagem ainda. Comece a conversa!</p>
+            {% endfor %}
+        </div>
+
+        {% if conversa.aberta %}
+        {% if papel == 'prestador' %}
+        <details class="chat__propor" id="chat-propor" {% if tem_pendente %} hidden{% endif %}>
+            <summary>Propor horários para o serviço</summary>
+            <form method="POST" action="{% url 'agenda_propor' servico_chat.id_servico %}" class="chat__propor-form">
+                {% csrf_token %}
+                <label class="field__label">Assunto</label>
+                <select name="assunto" class="form-control">
+                    {% for valor, rotulo in assuntos %}
+                    <option value="{{ valor }}"{% if valor == 'execucao' %} selected{% endif %}>{{ rotulo }}</option>
+                    {% endfor %}
+                </select>
+
+                <label class="field__label">Horários disponíveis (até 3)</label>
+                <input type="datetime-local" name="horario" class="form-control" required>
+                <input type="datetime-local" name="horario" class="form-control">
+                <input type="datetime-local" name="horario" class="form-control">
+
+                <button type="submit" class="btn btn--sm btn--solid">Enviar proposta</button>
+            </form>
+        </details>
+        {% endif %}
+
+        <form class="chat__form" id="chat-form" autocomplete="off">
+            <textarea id="chat-texto" rows="2" maxlength="1000"
+                      placeholder="Escreva uma mensagem (Enter envia, Shift+Enter quebra a linha)"></textarea>
+            <button type="submit" class="btn btn--solid">Enviar</button>
+        </form>
+        <p class="chat__status" id="chat-status"></p>
+        {% else %}
+        <p class="chat__encerrada">Serviço concluído: conversa encerrada. O histórico fica disponível para consulta.</p>
+        {% endif %}
+    </div>
+</section>
+
+<script src="{% static 'js/chat.js' %}"></script>
+{% endif %}

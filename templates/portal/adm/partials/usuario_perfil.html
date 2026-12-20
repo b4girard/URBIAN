@@ -1,0 +1,172 @@
+<section class="panel{% if aba_ativa == 'lista' %} is-active{% endif %}" id="tab-lista">
+    <h1 class="panel__title">{{ usuario_perfil.nome }}</h1>
+    <p class="panel__subtitle">
+        {% if usuario_perfil.excluido %}<a href="{% url 'portal_adm' %}?aba=arquivo_morto">&larr; Voltar para o arquivo morto</a>{% else %}<a href="{% url 'portal_adm' %}?aba=lista">&larr; Voltar para a lista de usuários</a>{% endif %}
+    </p>
+
+    <div class="card">
+        <div class="adm-perfil">
+            {% if usuario_perfil.foto %}
+            <img class="adm-perfil__foto" src="{{ usuario_perfil.foto.url }}" alt="Foto de {{ usuario_perfil.nome }}">
+            {% else %}
+            <span class="adm-perfil__foto adm-perfil__foto--inicial">{{ usuario_perfil.nome|first|upper }}</span>
+            {% endif %}
+
+            <dl class="detail__meta">
+                <div><dt>Tipo</dt><dd>{{ usuario_perfil.tipo_rotulo }}</dd></div>
+                <div><dt>E-mail</dt><dd>{{ usuario_perfil.e_mail }}</dd></div>
+                <div><dt>Telefone</dt><dd>{{ usuario_perfil.telefone|default:"—" }}</dd></div>
+                <div>
+                    <dt>Status</dt>
+                    <dd>{% if usuario_perfil.ativo %}Ativo{% else %}Inativo{% endif %}</dd>
+                </div>
+                <div><dt>Cadastrado em</dt><dd>{{ usuario_perfil.data_cadastro|date:"d/m/Y" }}</dd></div>
+                {% if tipo_perfil == 'prestador' %}
+                <div><dt>Região de atuação</dt><dd>{{ usuario_perfil.prestador.regiao_atuacao|default:"Não informada" }}</dd></div>
+                <div>
+                    <dt>Categorias</dt>
+                    <dd>{% for cp in usuario_perfil.prestador.categorias.all %}{{ cp.categoria.nome }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</dd>
+                </div>
+                {% endif %}
+            </dl>
+        </div>
+
+        <a href="{% url 'editar_usuario' usuario_perfil.id_usuario %}" class="btn btn--sm btn--ghost">Editar usuário</a>
+    </div>
+
+    {% if tipo_perfil == 'sindico' %}
+
+    <div class="adm-highlights">
+        <div class="adm-highlight">
+            <span class="adm-highlight__value">{{ condominios_perfil|length }}</span>
+            <span class="adm-highlight__label">Condomínios</span>
+        </div>
+        <div class="adm-highlight">
+            <span class="adm-highlight__value">{{ total_solicitacoes }}</span>
+            <span class="adm-highlight__label">Solicitações</span>
+        </div>
+        <div class="adm-highlight">
+            <span class="adm-highlight__value">{{ total_servicos }}</span>
+            <span class="adm-highlight__label">Serviços contratados</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Condomínios que gerencia</h2>
+        {% if condominios_perfil %}
+        <table class="adm-table">
+            <thead>
+            <tr><th>Nome</th><th>Endereço</th><th>Bairro</th><th>Cidade</th></tr>
+            </thead>
+            <tbody>
+            {% for c in condominios_perfil %}
+            <tr>
+                <td>{{ c.nome }}</td>
+                <td>{{ c.logradouro }}, {{ c.numero }}{% if c.complemento %} - {{ c.complemento }}{% endif %}</td>
+                <td>{{ c.bairro }}</td>
+                <td>{{ c.cidade }}/{{ c.estado }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>Este síndico ainda não tem condomínios vinculados.</p>
+        {% endif %}
+    </div>
+
+    {% elif tipo_perfil == 'prestador' %}
+
+    <div class="adm-highlights">
+        <div class="adm-highlight">
+            <span class="adm-highlight__value">{{ resumo.servicos_concluidos }}</span>
+            <span class="adm-highlight__label">Serviços concluídos</span>
+        </div>
+        <div class="adm-highlight">
+            <span class="adm-highlight__value">{{ resumo.servicos_andamento }}</span>
+            <span class="adm-highlight__label">Em andamento</span>
+        </div>
+        <div class="adm-highlight">
+            <span class="adm-highlight__value">{{ resumo.orcamentos_total }}</span>
+            <span class="adm-highlight__label">Orçamentos enviados</span>
+        </div>
+        <div class="adm-highlight">
+            <span class="adm-highlight__value">{{ resumo.orcamentos_aceitos }}</span>
+            <span class="adm-highlight__label">Aceitos</span>
+        </div>
+        <div class="adm-highlight">
+            <span class="adm-highlight__value">{% if resumo.taxa_aceitacao is not None %}{{ resumo.taxa_aceitacao }}%{% else %}—{% endif %}</span>
+            <span class="adm-highlight__label">Taxa de aceitação</span>
+        </div>
+        <div class="adm-highlight">
+            <span class="adm-highlight__value">{{ resumo.media_geral|default:"—" }}</span>
+            <span class="adm-highlight__label">Nota geral</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Competências</h2>
+        <p class="panel__subtitle">Média de cada critério do modelo de avaliação (de 1 a 5).</p>
+        {% for c in competencias %}
+        <div class="adm-competencia">
+            <div class="adm-competencia__topo">
+                <span>{{ c.nome }}</span>
+                <strong>{{ c.media }} <small>/ 5 · {{ c.total }} nota{{ c.total|pluralize }}</small></strong>
+            </div>
+            <div class="adm-competencia__barra"><span style="width: {{ c.percentual }}%"></span></div>
+        </div>
+        {% empty %}
+        <p>Este prestador ainda não foi avaliado.</p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2>Avaliações recebidas</h2>
+        {% if avaliacoes_perfil %}
+        <div style="overflow-x: auto;">
+        <table class="adm-table">
+            <thead>
+            <tr>
+                <th>Data</th>
+                <th>Condomínio</th>
+                <th>Serviço</th>
+                <th>Notas</th>
+                <th>Média</th>
+                <th>Comentário</th>
+                <th>Fotos</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for av in avaliacoes_perfil %}
+            <tr>
+                <td>{{ av.data_avaliacao|date:"d/m/Y" }}</td>
+                <td>{{ av.servico.orcamento.solicitacao.condominio.nome }}</td>
+                <td>{{ av.servico.orcamento.solicitacao.titulo }}</td>
+                <td>
+                    {% for n in av.notas.all %}
+                    {{ n.criterio.nome }}: <span class="adm-rating">{{ n.nota }}</span>{% if not forloop.last %}<br>{% endif %}
+                    {% endfor %}
+                </td>
+                <td><span class="adm-rating">{{ av.media|default:"—" }}</span></td>
+                <td>{{ av.comentario|default:"—" }}</td>
+                <td>
+                    {% for foto in av.fotos.all %}
+                    <a href="{{ foto.imagem.url }}" target="_blank">
+                        <img src="{{ foto.imagem.url }}" alt="Foto da avaliação" loading="lazy"
+                             style="width: 48px; height: 48px; object-fit: cover; border-radius: 6px;">
+                    </a>
+                    {% empty %}
+                    —
+                    {% endfor %}
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% else %}
+        <p>Ainda não há avaliações para este prestador.</p>
+        {% endif %}
+    </div>
+
+    {% endif %}
+</section>

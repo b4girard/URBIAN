@@ -1,0 +1,40 @@
+/* Página de detalhes (solicitação, serviço, etc.). */
+.detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 40px;
+  margin: 0 0 22px;
+}
+
+.detail__meta dt {
+  font-size: 11px;
+  color: var(--stone);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 3px;
+}
+
+.detail__meta dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.detail__descricao {
+  margin: 0 0 22px;
+  line-height: 1.6;
+}
+
+.detail__fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.detail__fotos img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}

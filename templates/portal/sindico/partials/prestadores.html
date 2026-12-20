@@ -1,0 +1,86 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/prestadores.css' %}">
+
+<section class="panel{% if aba_ativa == 'prestadores' %} is-active{% endif %}" id="tab-prestadores">
+
+    {% if prestador_perfil %}
+    {% with p=prestador_perfil %}
+    <h1 class="panel__title">{{ p.usuario.nome }}</h1>
+    <p class="panel__subtitle">
+        <a href="{{ url_voltar_prestador }}">&larr; Voltar para {{ rotulo_voltar_prestador }}</a>
+    </p>
+
+    <div class="card">
+        {% if p.usuario.foto %}
+        <img class="perfil-foto" src="{{ p.usuario.foto.url }}" alt="Foto de {{ p.usuario.nome }}">
+        {% else %}
+        <span class="perfil-foto perfil-foto--inicial">{{ p.usuario.nome|first|upper }}</span>
+        {% endif %}
+
+        <dl class="detail__meta">
+            <div><dt>Região de atuação</dt><dd>{{ p.regiao_atuacao|default:"Não informada" }}</dd></div>
+            <div>
+                <dt>Categorias</dt>
+                <dd>{% for cp in p.categorias.all %}{{ cp.categoria.nome }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</dd>
+            </div>
+            <div><dt>Serviços concluídos</dt><dd>{{ servicos_concluidos }}</dd></div>
+        </dl>
+
+        <div class="perfil-acoes">
+            <a class="btn btn--solid" href="{% url 'sindico_solicitar_prestador' p.pk %}">Solicitar orçamento</a>
+
+            <form method="POST" action="{% url 'sindico_favoritar' p.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button type="submit" class="btn btn--ghost">
+                    {% if e_favorito %}Remover dos favoritos{% else %}Adicionar aos favoritos{% endif %}
+                </button>
+            </form>
+        </div>
+    </div>
+
+    {% endwith %}
+
+    {% else %}
+
+    <h1 class="panel__title">Pesquisar prestadores</h1>
+    <p class="panel__subtitle">Encontre o prestador certo para o seu condomínio.</p>
+
+    {% url 'sindico_prestadores' as acao_busca %}
+    {% include "components/busca_prestadores.html" with acao=acao_busca %}
+
+    <h3>{% if destaques %}Melhores prestadores{% else %}Resultados da busca{% endif %}</h3>
+
+    {% if prestadores_lista %}
+    <div class="prestadores-grid">
+        {% for p in prestadores_lista %}
+        <article class="prestador-card">
+            {% if p.usuario.foto %}
+            <img class="prestador-card__foto" src="{{ p.usuario.foto.url }}" alt="Foto de {{ p.usuario.nome }}">
+            {% else %}
+            <span class="prestador-card__foto prestador-card__foto--inicial">{{ p.usuario.nome|first|upper }}</span>
+            {% endif %}
+
+            <h3 class="prestador-card__nome">{{ p.usuario.nome }}</h3>
+
+            <p class="prestador-card__servicos">
+                {% for cp in p.categorias.all %}{{ cp.categoria.nome }}{% if not forloop.last %}, {% endif %}{% empty %}Serviços gerais{% endfor %}
+            </p>
+
+            {% if p.regiao_atuacao %}
+            <p class="prestador-card__regiao">{{ p.regiao_atuacao }}</p>
+            {% endif %}
+
+            <div class="prestador-card__acoes">
+                <a class="btn btn--sm btn--ghost" href="{% url 'sindico_perfil_prestador' p.pk %}">Ver perfil</a>
+                <a class="btn btn--sm btn--solid" href="{% url 'sindico_solicitar_prestador' p.pk %}">Solicitar orçamento</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>Nenhum prestador encontrado com esses filtros.</p>
+    {% endif %}
+
+    {% endif %}
+</section>

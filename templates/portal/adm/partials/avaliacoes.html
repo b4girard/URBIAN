@@ -1,0 +1,55 @@
+<section class="panel{% if aba_ativa == 'avaliacoes' %} is-active{% endif %}" id="tab-avaliacoes">
+    <h1 class="panel__title">Avaliações</h1>
+    <p class="panel__subtitle">As avaliações feitas pelos síndicos aos prestadores.</p>
+
+    <div class="card">
+        <input type="search" class="search" placeholder="Buscar avaliação..." data-busca-tabela="tabela-avaliacoes">
+        {% if avaliacoes_lista %}
+        <div style="overflow-x: auto;">
+        <table class="adm-table" id="tabela-avaliacoes">
+            <thead>
+            <tr>
+                <th>Condomínio</th>
+                <th>Prestador</th>
+                <th>Serviço</th>
+                <th>Notas</th>
+                <th>Média</th>
+                <th>Comentário</th>
+                <th>Fotos</th>
+                <th>Data</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for av in avaliacoes_lista %}
+            <tr>
+                <td>{{ av.servico.orcamento.solicitacao.condominio.nome }}</td>
+                <td>{{ av.servico.orcamento.prestador.usuario.nome }}</td>
+                <td>{{ av.servico.orcamento.solicitacao.titulo }}</td>
+                <td>
+                    {% for n in av.notas.all %}
+                    {{ n.criterio.nome }}: <span class="adm-rating">{{ n.nota }}</span>{% if not forloop.last %}<br>{% endif %}
+                    {% endfor %}
+                </td>
+                <td><span class="adm-rating">{{ av.media|default:"—" }}</span></td>
+                <td>{{ av.comentario|default:"—" }}</td>
+                <td>
+                    {% for foto in av.fotos.all %}
+                    <a href="{{ foto.imagem.url }}" target="_blank">
+                        <img src="{{ foto.imagem.url }}" alt="Foto da avaliação" loading="lazy"
+                             style="width: 48px; height: 48px; object-fit: cover; border-radius: 6px;">
+                    </a>
+                    {% empty %}
+                    —
+                    {% endfor %}
+                </td>
+                <td>{{ av.data_avaliacao|date:"d/m/Y" }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% else %}
+        <p>Ainda não há avaliações.</p>
+        {% endif %}
+    </div>
+</section>

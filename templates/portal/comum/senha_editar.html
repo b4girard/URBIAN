@@ -1,0 +1,36 @@
+<section class="panel{% if aba_ativa == 'perfil' %} is-active{% endif %}" id="tab-perfil">
+    <h1 class="panel__title">Alterar senha</h1>
+
+    <div class="card card--form">
+        <form method="POST" action="{% url 'alterar_senha' %}">
+            {% csrf_token %}
+
+            <div class="field">
+                <label class="field__label">{{ senha_form.senha_atual.label }}</label>
+                {{ senha_form.senha_atual }}
+                {% if senha_form.senha_atual.errors %}
+                <div class="field__error">{{ senha_form.senha_atual.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="field">
+                <label class="field__label">{{ senha_form.nova_senha.label }}</label>
+                {{ senha_form.nova_senha }}
+                {% if senha_form.nova_senha.errors %}
+                <div class="field__error">{{ senha_form.nova_senha.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="field">
+                <label class="field__label">{{ senha_form.confirmar_nova_senha.label }}</label>
+                {{ senha_form.confirmar_nova_senha }}
+                {% if senha_form.confirmar_nova_senha.errors %}
+                <div class="field__error">{{ senha_form.confirmar_nova_senha.errors }}</div>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn--solid">Salvar senha</button>
+            <a href="{{ url_voltar }}" class="btn btn--ghost">Cancelar</a>
+        </form>
+    </div>
+</section>

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Urbian — Encontre prestadores de confiança para o seu condomínio{% endblock %}
+
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/home.css' %}?v=3">
+{% endblock %}
+
+{% block content %}
+<header class="nav">
+    <div class="wrap nav__inner">
+        <a href="{% url 'home' %}" class="nav__brand">
+            <img class="nav__logo" src="{% static 'img/logo_newton.png' %}" alt="ADM Newton Braga Chambarelli">
+            <span class="nav__wordmark">URBIAN<span>Serviços para condomínios</span></span>
+        </a>
+
+        <nav class="nav__links">
+            <a href="#como-funciona" class="nav__text">Como funciona</a>
+            <a href="#contato" class="nav__text">Contato</a>
+            <a href="{% url 'login' %}" class="btn btn--solid">Entrar</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="wrap hero__inner">
+            <div>
+                <h1>Bem-vindo à<span class="accent">URBIAN</span></h1>
+                <div class="hero__ctas">
+                    <a href="#como-funciona" class="btn btn--ghost">Como funciona</a>
+                </div>
+            </div>
+
+            <p class="hero__sub">
+                Encontre profissionais para o seu condomínio.<br><br>
+                Encontre serviços confiáveis de forma simples e segura.
+            </p>
+        </div>
+    </section>
+
+    <section class="steps" id="como-funciona">
+        <div class="wrap">
+            <div class="steps__head">
+                <p class="eyebrow">O fluxo</p>
+                <h2>Da solicitação à avaliação, em quatro passos</h2>
+            </div>
+
+            <div class="steps__grid">
+                <div class="step">
+                    <p class="step__num">01</p>
+                    <h3>Escolha um prestador</h3>
+                    <p>O síndico busca por categoria e envia a solicitação diretamente para o prestador escolhido.</p>
+                </div>
+
+                <div class="step">
+                    <p class="step__num">02</p>
+                    <h3>Receba o orçamento</h3>
+                    <p>O prestador responde com valor, prazo e observações sobre o serviço.</p>
+                </div>
+
+                <div class="step">
+                    <p class="step__num">03</p>
+                    <h3>Aprove e acompanhe</h3>
+                    <p>O síndico compara os orçamentos, aprova o melhor e acompanha o andamento do serviço.</p>
+                </div>
+
+                <div class="step">
+                    <p class="step__num">04</p>
+                    <h3>Avalie</h3>
+                    <p>Ao final, o síndico avalia o serviço com os critérios definidos pela administradora.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer" id="contato">
+    <div class="wrap footer__bottom" style="margin-top: 0; padding-top: 0; border-top: none;">
+        Telefone: (00) 00000-0000 &nbsp;|&nbsp; E-mail: contato@urbian.com
+    </div>
+</footer>
+{% endblock %}

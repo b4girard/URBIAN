@@ -1,0 +1,149 @@
+.prestadores {
+    padding: 56px 0;
+}
+
+.prestadores--pagina {
+    padding-top: 40px;
+}
+
+.prestadores h2,
+.prestadores h1 {
+    margin: 0 0 8px;
+}
+
+.prestadores__sub {
+    margin: 0 0 24px;
+    color: var(--stone);
+}
+
+.busca {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+    background: #fff;
+    border: 1px solid var(--cream-dim);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    margin: 20px 0 32px;
+}
+
+.busca__campo label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 6px;
+}
+
+.busca__campo input,
+.busca__campo select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--stone-light);
+    border-radius: var(--radius-sm);
+    font: inherit;
+    background: #fff;
+}
+
+.prestadores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.prestador-card {
+    background: #fff;
+    border: 1px solid var(--cream-dim);
+    border-radius: var(--radius-md);
+    padding: 24px 20px;
+    text-align: center;
+}
+
+.prestador-card__foto {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 14px;
+}
+
+.prestador-card__foto--inicial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--maroon-100);
+    color: var(--maroon-700);
+    font-family: var(--font-display);
+    font-size: 38px;
+}
+
+.prestador-card__nome {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+
+.prestador-card__servicos {
+    margin: 0 0 4px;
+    color: var(--ink);
+    font-size: 14px;
+}
+
+.prestador-card__regiao {
+    margin: 0;
+    color: var(--stone);
+    font-size: 13px;
+}
+
+.prestadores__cta {
+    margin: 28px 0 0;
+    text-align: center;
+}
+
+.prestadores__vazio {
+    text-align: center;
+    color: var(--stone);
+    padding: 32px 0;
+}
+
+.prestador-card__acoes {
+    margin-top: 14px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.perfil-acoes {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.perfil-foto {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 12px 0;
+    display: block;
+}
+
+.perfil-foto--inicial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1dede;
+    color: #6b2626;
+    font-size: 48px;
+}
+
+@media (max-width: 860px) {
+    .busca {
+        grid-template-columns: 1fr;
+    }
+}

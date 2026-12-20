@@ -1,0 +1,96 @@
+<section class="panel{% if aba_ativa == 'cadastro_condominio' %} is-active{% endif %}"
+         id="tab-cadastro_condominio">
+    <h1 class="panel__title">Cadastro de condomínios</h1>
+
+    <div class="card card--form">
+        <form method="POST" action="{% url 'cadastro_condominio' %}">
+            {% csrf_token %}
+
+            <div class="field">
+                <label class="field__label">{{ condominio_form.sindico.label }}</label>
+                {{ condominio_form.sindico }}
+                {% if condominio_form.sindico.errors %}
+                <div class="field__error">{{ condominio_form.sindico.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label class="field__label">{{ condominio_form.nome.label }}</label>
+                    {{ condominio_form.nome }}
+                    {% if condominio_form.nome.errors %}
+                    <div class="field__error">{{ condominio_form.nome.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field__label">{{ condominio_form.cnpj.label }}</label>
+                    {{ condominio_form.cnpj }}
+                    {% if condominio_form.cnpj.errors %}
+                    <div class="field__error">{{ condominio_form.cnpj.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label class="field__label">{{ condominio_form.cep.label }}</label>
+                    {{ condominio_form.cep }}
+                    {% if condominio_form.cep.errors %}
+                    <div class="field__error">{{ condominio_form.cep.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field__label">{{ condominio_form.logradouro.label }}</label>
+                    {{ condominio_form.logradouro }}
+                    {% if condominio_form.logradouro.errors %}
+                    <div class="field__error">{{ condominio_form.logradouro.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label class="field__label">{{ condominio_form.numero.label }}</label>
+                    {{ condominio_form.numero }}
+                    {% if condominio_form.numero.errors %}
+                    <div class="field__error">{{ condominio_form.numero.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field__label">{{ condominio_form.complemento.label }}</label>
+                    {{ condominio_form.complemento }}
+                    {% if condominio_form.complemento.errors %}
+                    <div class="field__error">{{ condominio_form.complemento.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label class="field__label">{{ condominio_form.bairro.label }}</label>
+                    {{ condominio_form.bairro }}
+                    {% if condominio_form.bairro.errors %}
+                    <div class="field__error">{{ condominio_form.bairro.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field__label">{{ condominio_form.cidade.label }}</label>
+                    {{ condominio_form.cidade }}
+                    {% if condominio_form.cidade.errors %}
+                    <div class="field__error">{{ condominio_form.cidade.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="field__label">{{ condominio_form.estado.label }}</label>
+                {{ condominio_form.estado }}
+                {% if condominio_form.estado.errors %}
+                <div class="field__error">{{ condominio_form.estado.errors }}</div>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn--solid">Cadastrar condomínio</button>
+        </form>
+    </div>
+</section>

@@ -1,0 +1,51 @@
+{% load static %}
+{% if sindico_perfil %}
+<link rel="stylesheet" href="{% static 'css/components/perfil_publico.css' %}">
+
+<section class="panel{% if aba_ativa == 'perfil_sindico' %} is-active{% endif %}" id="tab-perfil_sindico">
+    <h1 class="panel__title">Síndico e condomínio</h1>
+    <p class="panel__subtitle">
+        <a href="{% url 'chat_conversa' servico_perfil.id_servico %}">&larr; Voltar para a conversa</a>
+    </p>
+
+    <div class="card pub">
+        <div class="pub__pessoa">
+            {% if sindico_perfil.foto %}
+            <img class="pub__avatar pub__avatar--foto" src="{{ sindico_perfil.foto.url }}" alt="Foto de {{ sindico_perfil.nome }}">
+            {% else %}
+            <span class="pub__avatar">{{ sindico_perfil.nome|slice:":1"|upper }}</span>
+            {% endif %}
+            <div>
+                <h2 class="pub__nome">{{ sindico_perfil.nome }}</h2>
+                <span class="pub__sub">Síndico(a) de {{ condominio_perfil.nome }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card pub">
+        <h2 class="pub__nome">{{ condominio_perfil.nome }}</h2>
+        <p class="pub__sub">
+            {{ condominio_perfil.logradouro }}, {{ condominio_perfil.numero }}{% if condominio_perfil.complemento %} - {{ condominio_perfil.complemento }}{% endif %}
+            · {{ condominio_perfil.bairro }} · {{ condominio_perfil.cidade }}/{{ condominio_perfil.estado }}
+        </p>
+
+        {% if condominio_perfil.foto_principal %}
+        <img class="pub__principal" src="{{ condominio_perfil.foto_principal.url }}" alt="Foto principal de {{ condominio_perfil.nome }}">
+        {% endif %}
+
+        {% with fotos=condominio_perfil.fotos.all %}
+        {% if fotos %}
+        <div class="pub__fotos">
+            {% for foto in fotos %}
+            <img src="{{ foto.imagem.url }}" alt="Foto {{ forloop.counter }} de {{ condominio_perfil.nome }}" loading="lazy">
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% if not condominio_perfil.foto_principal and not condominio_perfil.fotos.all %}
+        <p class="pub__sub">O síndico ainda não adicionou fotos do condomínio.</p>
+        {% endif %}
+    </div>
+</section>
+{% endif %}

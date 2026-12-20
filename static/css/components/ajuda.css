@@ -1,0 +1,52 @@
+.ajuda__grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.ajuda__passo {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: #fff;
+    border: 1px solid #f0e6e6;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(101, 36, 36, 0.08);
+}
+
+.ajuda__num {
+    flex: 0 0 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #652424;
+    color: #fff;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ajuda__passo h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    color: #652424;
+}
+
+.ajuda__passo p {
+    margin: 0;
+    line-height: 1.55;
+    color: #444;
+    font-size: 0.95rem;
+}
+
+.ajuda__passo em {
+    font-style: normal;
+    font-weight: 700;
+    color: #652424;
+    background: #f6ecec;
+    padding: 1px 6px;
+    border-radius: 6px;
+    white-space: nowrap;
+}

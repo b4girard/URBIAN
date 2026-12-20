@@ -1,0 +1,57 @@
+<section class="panel{% if aba_ativa == 'lista_condominios' %} is-active{% endif %}" id="tab-lista_condominios">
+    <h1 class="panel__title">Condomínios cadastrados</h1>
+
+    <div class="card">
+        <div class="adm-filtros">
+            <a href="{% url 'portal_adm' %}?aba=lista_condominios"
+               class="btn btn--sm {% if mandato_filtro == 'todos' %}btn--solid{% else %}btn--ghost{% endif %}">Todos</a>
+            <a href="{% url 'portal_adm' %}?aba=lista_condominios&mandato=vencendo"
+               class="btn btn--sm {% if mandato_filtro == 'vencendo' %}btn--solid{% else %}btn--ghost{% endif %}">Vencendo ({{ mandato_contagem.vencendo }})</a>
+            <a href="{% url 'portal_adm' %}?aba=lista_condominios&mandato=vencidos"
+               class="btn btn--sm {% if mandato_filtro == 'vencidos' %}btn--solid{% else %}btn--ghost{% endif %}">Vencidos ({{ mandato_contagem.vencidos }})</a>
+        </div>
+
+        <input type="search" class="search" placeholder="Buscar condomínio..." data-busca-tabela="tabela-condominios">
+        <table class="adm-table" id="tabela-condominios">
+            <thead>
+            <tr>
+                <th>Nome</th>
+                <th>CNPJ</th>
+                <th>Síndico</th>
+                <th>Cidade/Estado</th>
+                <th>Mandato</th>
+                <th>Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for condominio in condominios_lista %}
+            <tr>
+                <td>{{ condominio.nome }}</td>
+                <td>{{ condominio.cnpj }}</td>
+                <td>{{ condominio.sindico.usuario.nome }}</td>
+                <td>{{ condominio.cidade }}/{{ condominio.estado }}</td>
+                <td>
+                    {% if not condominio.mandato_fim %}
+                    <span class="adm-badge">Não definido</span>
+                    {% elif condominio.mandato_vencido %}
+                    <span class="adm-badge adm-badge--inativo">Vencido em {{ condominio.mandato_fim|date:"d/m/Y" }}</span>
+                    {% elif condominio.mandato_vencendo %}
+                    <span class="adm-badge">Vence em {{ condominio.dias_para_vencer }} dia(s)</span>
+                    {% else %}
+                    <span class="adm-badge adm-badge--ativo">Até {{ condominio.mandato_fim|date:"d/m/Y" }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'editar_condominio' condominio.id_condominio %}" class="btn btn--sm btn--ghost">Editar</a>
+                    <a href="{% url 'gerenciar_mandato' condominio.id_condominio %}" class="btn btn--sm btn--solid">Gerenciar mandato</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">Nenhum condomínio encontrado.</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>

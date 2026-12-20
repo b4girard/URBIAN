@@ -1,0 +1,34 @@
+<section class="panel{% if aba_ativa == 'destaques' or not aba_ativa %} is-active{% endif %}" id="tab-destaques">
+    <h1 class="panel__title">Visão geral</h1>
+
+    <div class="adm-highlights">
+        <div class="adm-highlight">
+            <span class="adm-highlight__value">{{ destaques.total_usuarios }}</span>
+            <span class="adm-highlight__label">Usuários cadastrados</span>
+        </div>
+        <div class="adm-highlight">
+            <span class="adm-highlight__value">{{ destaques.total_condominios }}</span>
+            <span class="adm-highlight__label">Condomínios cadastrados</span>
+        </div>
+        <div class="adm-highlight">
+            <span class="adm-highlight__value">{{ destaques.usuarios_ativos }}</span>
+            <span class="adm-highlight__label">Usuários ativos</span>
+        </div>
+        <div class="adm-highlight">
+            <span class="adm-highlight__value">{{ destaques.usuarios_inativos }}</span>
+            <span class="adm-highlight__label">Usuários inativos</span>
+        </div>
+        <div class="adm-highlight">
+            <span class="adm-highlight__value">{{ destaques.total_sindicos }}</span>
+            <span class="adm-highlight__label">Síndicos</span>
+        </div>
+        <div class="adm-highlight">
+            <span class="adm-highlight__value">{{ destaques.total_prestadores }}</span>
+            <span class="adm-highlight__label">Prestadores</span>
+        </div>
+        <div class="adm-highlight">
+            <span class="adm-highlight__value">{{ destaques.total_administradores }}</span>
+            <span class="adm-highlight__label">Administradores</span>
+        </div>
+    </div>
+</section>

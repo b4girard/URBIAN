@@ -1,0 +1,51 @@
+{% load static %}
+{% if agenda_semanas %}
+<link rel="stylesheet" href="{% static 'css/components/agenda.css' %}">
+
+<section class="panel{% if aba_ativa == 'agenda' %} is-active{% endif %}" id="tab-agenda">
+    <h1 class="panel__title">Agenda</h1>
+    <p class="panel__subtitle">Seus serviços agendados. Clique em um horário para abrir a conversa.</p>
+
+    <div class="card cal">
+        <div class="cal__topo">
+            <a class="btn btn--sm btn--ghost" href="{% url 'agenda_calendario' %}?mes={{ agenda_anterior }}">&larr;</a>
+            <strong class="cal__mes">{{ agenda_titulo }}</strong>
+            <a class="btn btn--sm btn--ghost" href="{% url 'agenda_calendario' %}?mes={{ agenda_proximo }}">&rarr;</a>
+            <a class="btn btn--sm btn--ghost" href="{% url 'agenda_calendario' %}">Hoje</a>
+        </div>
+
+        <div class="cal__grade">
+            <div class="cal__cab">Dom</div><div class="cal__cab">Seg</div><div class="cal__cab">Ter</div>
+            <div class="cal__cab">Qua</div><div class="cal__cab">Qui</div><div class="cal__cab">Sex</div>
+            <div class="cal__cab">Sáb</div>
+
+            {% for semana in agenda_semanas %}
+            {% for dia in semana %}
+            <div class="cal__dia{% if not dia.no_mes %} cal__dia--fora{% endif %}{% if dia.hoje %} cal__dia--hoje{% endif %}">
+                <span class="cal__num">{{ dia.data.day }}</span>
+                {% for e in dia.eventos %}
+                <a class="cal__evento" href="{% url 'chat_conversa' e.servico_id %}?de=agenda"
+                   title="{{ e.assunto }} · {{ e.titulo }} · {{ e.outro }}">
+                    <strong>{{ e.hora }}</strong> {{ e.titulo }}
+                </a>
+                {% endfor %}
+            </div>
+            {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <h2 class="panel__title" style="font-size:20px;margin-top:22px;">Próximos agendamentos</h2>
+    <div class="card">
+        {% for e in agenda_proximos %}
+        <a class="cal__proximo" href="{% url 'chat_conversa' e.servico_id %}?de=agenda">
+            <strong>{{ e.data|date:"d/m" }} às {{ e.hora }}</strong>
+            <span>{{ e.assunto }} · {{ e.titulo }}</span>
+            <span class="cal__outro">{{ e.outro }} · {{ e.condominio }}</span>
+        </a>
+        {% empty %}
+        <p class="chat__vazio">Nenhum agendamento futuro. Eles aparecem aqui quando o síndico confirma um horário no chat.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}

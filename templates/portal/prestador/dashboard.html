@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Painel do prestador{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/portal/layout.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/profile.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/profile_menu.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/table.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/detail.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/badge.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/ajuda.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/estados.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="portal">
+
+    <aside class="portal__sidebar">
+        <div class="portal__brand">
+            <img
+                class="portal__logo"
+                style="width: 140px; max-width: 140px; height: auto;"
+                src="{% static 'img/logo_newton.png' %}"
+                alt="ADM Newton Braga Chambarelli"
+            >
+            <span class="portal__wordmark">
+                URBIAN
+                <span>Painel do prestador</span>
+            </span>
+        </div>
+
+        <nav class="portal__nav">
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'solicitacoes' %} is-active{% endif %}"
+                data-tab="solicitacoes"
+            >
+                Solicitações abertas
+            </button>
+
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'orcamentos' %} is-active{% endif %}"
+                data-tab="orcamentos"
+            >
+                Meus orçamentos
+            </button>
+
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'servicos' or destaque_nav == 'servicos' %} is-active{% endif %}"
+                data-tab="servicos"
+            >
+                Meus serviços
+            </button>
+
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'categorias' %} is-active{% endif %}"
+                data-tab="categorias"
+            >
+                Minhas categorias
+            </button>
+
+            <a
+                href="{% url 'chat_lista' %}"
+                class="portal__nav-item{% if aba_ativa == 'conversas' or destaque_nav == 'conversas' %} is-active{% endif %}"
+            >
+                Conversas
+            </a>
+
+            <a
+                href="{% url 'agenda_calendario' %}"
+                class="portal__nav-item{% if aba_ativa == 'agenda' or destaque_nav == 'agenda' %} is-active{% endif %}"
+            >
+                Agenda
+            </a>
+
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'ajuda' %} is-active{% endif %}"
+                data-tab="ajuda"
+            >
+                Ajuda
+            </button>
+        </nav>
+
+        <button
+            type="button"
+            class="logout"
+            id="btn-logout"
+            data-logout-url="{% url 'logout' %}"
+        >
+            Sair
+        </button>
+    </aside>
+
+    <main class="portal__main">
+
+        <div class="portal__topbar">
+            <div class="portal__profile-menu">
+                <button
+                    type="button"
+                    class="portal__profile-toggle"
+                    id="profile-menu-toggle"
+                    aria-expanded="false"
+                    aria-controls="profile-menu"
+                >
+                    {% include "components/avatar.html" %}
+                </button>
+
+                <div class="portal__profile-dropdown" id="profile-menu" hidden>
+                    <div class="portal__profile-dropdown-info">
+                        {% include "components/avatar.html" %}
+                        <div>
+                            <p class="profile__name">{{ usuario.nome }}</p>
+                            <p class="profile__role">{{ usuario.tipo_rotulo }}</p>
+                        </div>
+                    </div>
+
+                    <div class="portal__profile-dropdown-actions">
+                        <a href="{% url 'portal_prestador' %}?aba=perfil" class="btn btn--ghost">Ver perfil</a>
+                        <a href="{% url 'editar_perfil' %}" class="btn btn--ghost">Editar perfil</a>
+                        <a href="{% url 'alterar_senha' %}" class="btn btn--ghost">Alterar senha</a>
+                    </div>
+
+                    {% include "components/foto_perfil_form.html" %}
+                </div>
+            </div>
+        </div>
+
+        {% include "portal/prestador/partials/solicitacoes.html" %}
+        {% include "portal/prestador/partials/orcamentos.html" %}
+        {% include "portal/prestador/partials/categorias.html" %}
+        {% include "portal/prestador/partials/servicos.html" %}
+
+        {% if editando_perfil %}
+            {% include "portal/comum/perfil_editar.html" %}
+        {% elif editando_senha %}
+            {% include "portal/comum/senha_editar.html" %}
+        {% else %}
+            {% include "portal/comum/perfil.html" %}
+        {% endif %}
+
+        {% include "portal/comum/chat.html" %}
+        {% include "portal/comum/agenda.html" %}
+        {% include "portal/comum/conversas.html" %}
+        {% include "portal/comum/perfil_sindico.html" %}
+        {% include "portal/comum/ajuda.html" with papel="prestador" %}
+
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/prestador.js' %}"></script>
+{% endblock %}

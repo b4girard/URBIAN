@@ -1,0 +1,194 @@
+<section class="panel{% if aba_ativa == 'solicitacoes' %} is-active{% endif %}" id="tab-solicitacoes">
+
+    {% if solicitacao_detalhe %}
+    {% with s=solicitacao_detalhe %}
+    <h1 class="panel__title">{{ s.titulo }}</h1>
+    <p class="panel__subtitle">
+        <a href="{% url 'portal_sindico' %}?aba=solicitacoes">&larr; Voltar para Minhas solicitações</a>
+    </p>
+
+    <div class="card">
+        <dl class="detail__meta">
+            <div>
+                <dt>Status</dt>
+                <dd>{{ s.get_status_display }}</dd>
+            </div>
+            <div>
+                <dt>Condomínio</dt>
+                <dd>{{ s.condominio.nome }}</dd>
+            </div>
+            <div>
+                <dt>Categoria</dt>
+                <dd>{{ s.categoria.nome }}</dd>
+            </div>
+            {% if s.prestador_destino %}
+            <div>
+                <dt>Enviada para</dt>
+                <dd>{{ s.prestador_destino.usuario.nome }}</dd>
+            </div>
+            {% endif %}
+            <div>
+                <dt>Prazo desejado</dt>
+                <dd>{{ s.prazo_desejado|date:"d/m/Y"|default:"Não informado" }}</dd>
+            </div>
+            <div>
+                <dt>Criada em</dt>
+                <dd>{{ s.data_criacao|date:"d/m/Y H:i" }}</dd>
+            </div>
+        </dl>
+
+        <h3>Descrição</h3>
+        <p class="detail__descricao">{{ s.descricao|linebreaksbr }}</p>
+
+        <h3>Fotos</h3>
+        {% if s.fotos.all %}
+        <div class="detail__fotos">
+            {% for foto in s.fotos.all %}
+            <a href="{{ foto.imagem.url }}" target="_blank">
+                <img src="{{ foto.imagem.url }}" alt="Foto {{ forloop.counter }} de {{ s.titulo }}" loading="lazy">
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>Nenhuma foto anexada.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Orçamentos recebidos</h2>
+        {% if s.orcamentos.all %}
+        <div style="overflow-x: auto;">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Prestador</th>
+                    <th>Região</th>
+                    <th>Valor</th>
+                    <th>Prazo</th>
+                    <th>Descrição</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for o in s.orcamentos.all %}
+                <tr>
+                    <td>{{ o.prestador.usuario.nome }}</td>
+                    <td>{{ o.prestador.regiao_atuacao|default:"—" }}</td>
+                    <td>R$ {{ o.valor|floatformat:2 }}</td>
+                    <td>{{ o.prazo_dias }} dia(s)</td>
+                    <td>{{ o.descricao|default:"—" }}</td>
+                    <td>
+                        {% if o.status == 'aceito' %}
+                        <span class="badge badge--green">Aceito</span>
+                        {% elif o.status == 'recusado' %}
+                        <span class="badge badge--red">Recusado</span>
+                        {% else %}
+                        <span class="badge badge--yellow">Enviado</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if o.status == 'enviado' and s.status == 'aberta' %}
+                        <div style="display: flex; gap: 8px;">
+                            <form method="POST" action="{% url 'sindico_responder_orcamento' o.id_orcamento %}"
+                                  data-confirmar="true"
+                                  data-confirmar-titulo="Aceitar orçamento"
+                                  data-confirmar-texto="Ao aceitar, os outros orçamentos desta solicitação serão recusados e o serviço será iniciado. Deseja continuar?">
+                                {% csrf_token %}
+                                <input type="hidden" name="acao" value="aceitar">
+                                <button type="submit" class="btn btn--solid">Aceitar</button>
+                            </form>
+                            <form method="POST" action="{% url 'sindico_responder_orcamento' o.id_orcamento %}"
+                                  data-confirmar="true"
+                                  data-confirmar-titulo="Recusar orçamento"
+                                  data-confirmar-texto="Tem certeza de que deseja recusar este orçamento?">
+                                {% csrf_token %}
+                                <input type="hidden" name="acao" value="recusar">
+                                <button type="submit" class="btn btn--ghost">Recusar</button>
+                            </form>
+                        </div>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% else %}
+        <p>Ainda não há orçamentos para esta solicitação.</p>
+        {% endif %}
+    </div>
+    {% endwith %}
+
+    {% else %}
+
+    <h1 class="panel__title">Minhas solicitações</h1>
+    <p class="panel__subtitle">Acompanhe os serviços que você já pediu.</p>
+
+    <div class="card">
+        {% if solicitacoes %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Condomínio</th>
+                    <th>Categoria</th>
+                    <th>Fotos</th>
+                    <th>Status</th>
+                    <th>Orçamentos</th>
+                    <th>Criada em</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in solicitacoes %}
+                <tr>
+                    <td>
+                        {{ s.titulo }}
+                        {% if s.prestador_destino %}<br><small>Para: {{ s.prestador_destino.usuario.nome }}</small>{% endif %}
+                    </td>
+                    <td>{{ s.condominio.nome }}</td>
+                    <td>{{ s.categoria.nome }}</td>
+                    <td>
+                        {% if s.fotos.all %}
+                        <div class="thumbs">
+                            {% for foto in s.fotos.all %}
+                            <a href="{{ foto.imagem.url }}" target="_blank">
+                                <img src="{{ foto.imagem.url }}" alt="Foto {{ forloop.counter }} de {{ s.titulo }}" loading="lazy">
+                            </a>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        —
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if s.status == 'concluida' %}
+                        <span class="badge badge--green">Concluída</span>
+                        {% elif s.status == 'em_andamento' %}
+                        <span class="badge badge--blue">Em andamento</span>
+                        {% elif s.status == 'cancelada' %}
+                        <span class="badge badge--gray">Cancelada</span>
+                        {% elif s.orcamentos_pendentes %}
+                        <span class="badge badge--yellow">Aguardando sua resposta</span>
+                        {% else %}
+                        <span class="badge badge--red">Aguardando orçamentos</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ s.total_orcamentos|default:"—" }}</td>
+                    <td>{{ s.data_criacao|date:"d/m/Y" }}</td>
+                    <td>
+                        <a href="{% url 'sindico_detalhe_solicitacao' s.id_solicitacao %}"
+                           class="btn btn--sm btn--ghost">Ver detalhes</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>Você ainda não fez nenhuma solicitação. Use a aba "Nova solicitação" para pedir o primeiro serviço.</p>
+        {% endif %}
+    </div>
+
+    {% endif %}
+</section>

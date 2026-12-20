@@ -1,0 +1,70 @@
+/* Perfil do usuário: igual para todos os tipos de usuário. */
+.profile {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+.profile__avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--maroon-100);
+  color: var(--maroon-700);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile__name {
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0 0 2px;
+}
+
+.profile__role {
+  font-size: 12.5px;
+  color: var(--maroon-500);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 16px;
+}
+
+.profile__meta {
+  display: flex;
+  gap: 32px;
+  margin: 0 0 18px;
+}
+
+.profile__meta dt {
+  font-size: 11px;
+  color: var(--stone);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 3px;
+}
+
+.profile__meta dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.profile__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+  align-items: flex-start;
+}
+
+.profile__buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}

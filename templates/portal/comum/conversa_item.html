@@ -1,0 +1,26 @@
+<a class="conv{% if not c.ultima %} conv--vazia{% endif %}" href="{% url 'chat_conversa' c.servico_id %}?de=conversas">
+        {% if c.outro.foto %}
+    <img class="conv__avatar conv__avatar--foto" src="{{ c.outro.foto.url }}" alt="Foto de {{ c.outro.nome }}" loading="lazy">
+    {% else %}
+    <span class="conv__avatar">{{ c.outro.nome|slice:":1"|upper }}</span>
+    {% endif %}
+
+    <div class="conv__corpo">
+        <div class="conv__linha">
+            <strong>{{ c.outro.nome }}</strong>
+            <span class="conv__servico">{{ c.titulo }} · {{ c.condominio }}</span>
+        </div>
+        <span class="conv__ultima">
+            {% if c.ultima %}
+            {% if c.ultima.autor_id == usuario.id_usuario %}Você: {% endif %}{% if c.ultima.proposta_id %}Proposta de horários{% else %}{{ c.ultima.texto|truncatechars:80 }}{% endif %}
+            {% else %}
+            Sem mensagens ainda
+            {% endif %}
+        </span>
+    </div>
+
+    <div class="conv__lado">
+        {% if c.ultima %}<span class="conv__hora">{{ c.ultima.data_envio|date:"d/m H:i" }}</span>{% endif %}
+        {% if c.nao_lidas %}<span class="conv__novas">{{ c.nao_lidas }}</span>{% endif %}
+    </div>
+</a>

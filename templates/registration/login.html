@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="login-page">
+    <div class="login-card">
+        <div class="login-card__form">
+            <h1 class="login-card__title">Urbian</h1>
+
+            {% if erro %}
+            <div class="login-alert">{{ erro }}</div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+
+                <div class="login-field">
+                    <span class="login-field__icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16v16H4z" stroke="none"/>
+                            <path d="M4 6l8 7 8-7"/>
+                            <path d="M4 6v12h16V6"/>
+                        </svg>
+                    </span>
+                    <input type="email" name="email" class="login-field__input" placeholder="E-mail" required>
+                </div>
+
+                <div class="login-field">
+                    <span class="login-field__icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="5" y="11" width="14" height="9" rx="2"/>
+                            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                        </svg>
+                    </span>
+                    <input type="password" name="senha" class="login-field__input" placeholder="Senha" required>
+                </div>
+
+                <button type="submit" class="login-submit">Entrar</button>
+
+                <p class="login-card__footnote">
+                    <a href="{% url 'esqueci_senha' %}">Esqueci minha senha</a>
+                </p>
+            </form>
+        </div>
+
+        <div class="login-card__photo login-card__photo--login"></div>
+    </div>
+</div>
+{% endblock %}

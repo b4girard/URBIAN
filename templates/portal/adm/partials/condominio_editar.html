@@ -1,0 +1,114 @@
+<section class="panel{% if aba_ativa == 'lista_condominios' %} is-active{% endif %}"
+         id="tab-lista_condominios">
+    <h1 class="panel__title">Editar condomínio</h1>
+
+    <div class="card card--form">
+        <form method="POST" action="{% url 'editar_condominio' condominio_editado.id_condominio %}">
+            {% csrf_token %}
+
+            <div class="field">
+                <label class="field__label">{{ condominio_form_editar.sindico.label }}</label>
+                {{ condominio_form_editar.sindico }}
+                {% if condominio_form_editar.sindico.errors %}
+                <div class="field__error">{{ condominio_form_editar.sindico.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label class="field__label">{{ condominio_form_editar.nome.label }}</label>
+                    {{ condominio_form_editar.nome }}
+                    {% if condominio_form_editar.nome.errors %}
+                    <div class="field__error">{{ condominio_form_editar.nome.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field__label">{{ condominio_form_editar.cnpj.label }}</label>
+                    {{ condominio_form_editar.cnpj }}
+                    {% if condominio_form_editar.cnpj.errors %}
+                    <div class="field__error">{{ condominio_form_editar.cnpj.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label class="field__label">{{ condominio_form_editar.cep.label }}</label>
+                    {{ condominio_form_editar.cep }}
+                    {% if condominio_form_editar.cep.errors %}
+                    <div class="field__error">{{ condominio_form_editar.cep.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field__label">{{ condominio_form_editar.logradouro.label }}</label>
+                    {{ condominio_form_editar.logradouro }}
+                    {% if condominio_form_editar.logradouro.errors %}
+                    <div class="field__error">{{ condominio_form_editar.logradouro.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label class="field__label">{{ condominio_form_editar.numero.label }}</label>
+                    {{ condominio_form_editar.numero }}
+                    {% if condominio_form_editar.numero.errors %}
+                    <div class="field__error">{{ condominio_form_editar.numero.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field__label">{{ condominio_form_editar.complemento.label }}</label>
+                    {{ condominio_form_editar.complemento }}
+                    {% if condominio_form_editar.complemento.errors %}
+                    <div class="field__error">{{ condominio_form_editar.complemento.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label class="field__label">{{ condominio_form_editar.bairro.label }}</label>
+                    {{ condominio_form_editar.bairro }}
+                    {% if condominio_form_editar.bairro.errors %}
+                    <div class="field__error">{{ condominio_form_editar.bairro.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field__label">{{ condominio_form_editar.cidade.label }}</label>
+                    {{ condominio_form_editar.cidade }}
+                    {% if condominio_form_editar.cidade.errors %}
+                    <div class="field__error">{{ condominio_form_editar.cidade.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="field__label">{{ condominio_form_editar.estado.label }}</label>
+                {{ condominio_form_editar.estado }}
+                {% if condominio_form_editar.estado.errors %}
+                <div class="field__error">{{ condominio_form_editar.estado.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label class="field__label">{{ condominio_form_editar.mandato_inicio.label }}</label>
+                    {{ condominio_form_editar.mandato_inicio }}
+                    {% if condominio_form_editar.mandato_inicio.errors %}
+                    <div class="field__error">{{ condominio_form_editar.mandato_inicio.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field__label">{{ condominio_form_editar.mandato_fim.label }}</label>
+                    {{ condominio_form_editar.mandato_fim }}
+                    {% if condominio_form_editar.mandato_fim.errors %}
+                    <div class="field__error">{{ condominio_form_editar.mandato_fim.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn--solid">Salvar alterações</button>
+            <a href="{% url 'portal_adm' %}?aba=lista_condominios" class="btn btn--ghost">Cancelar</a>
+        </form>
+    </div>
+</section>

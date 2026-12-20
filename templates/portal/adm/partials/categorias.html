@@ -1,0 +1,39 @@
+<section class="panel{% if aba_ativa == 'categorias' %} is-active{% endif %}" id="tab-categorias">
+
+    <h1 class="panel__title">Categorias de serviço</h1>
+    <p class="panel__subtitle">Cadastre as categorias que os prestadores podem escolher.</p>
+
+    <div class="card">
+        <form method="POST" action="{% url 'adm_categorias' %}" style="display:flex; gap:10px; margin-bottom:20px;">
+            {% csrf_token %}
+            <input type="hidden" name="acao" value="criar">
+            <input type="text" name="nome" placeholder="Nova categoria (ex.: Dedetização)" required style="flex:1;">
+            <button type="submit" class="btn btn--solid">Cadastrar</button>
+        </form>
+
+        <table class="adm-table">
+            <thead>
+                <tr><th>Categoria</th><th>Situação</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for c in categorias_admin %}
+                <tr>
+                    <td>{{ c.nome }}</td>
+                    <td>{% if c.ativa %}Ativa{% else %}Desativada{% endif %}</td>
+                    <td>
+                        <form method="POST" action="{% url 'adm_categorias' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="acao" value="alternar">
+                            <input type="hidden" name="categoria_id" value="{{ c.pk }}">
+                            <button type="submit" class="btn btn--ghost">{% if c.ativa %}Desativar{% else %}Ativar{% endif %}</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">Nenhuma categoria cadastrada.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>

@@ -1,0 +1,72 @@
+{% if condominio_mandato %}
+<section class="panel{% if aba_ativa == 'mandato_condominio' %} is-active{% endif %}" id="tab-mandato_condominio">
+    <h1 class="panel__title">Mandato do síndico</h1>
+    <p class="panel__subtitle">{{ condominio_mandato.nome }}</p>
+
+    <div class="card">
+        <h2>Situação atual</h2>
+        <p><strong>Síndico:</strong> {{ condominio_mandato.sindico.usuario.nome }}</p>
+        <p><strong>Mandato:</strong>
+            {% if condominio_mandato.mandato_fim %}
+            {{ condominio_mandato.mandato_inicio|date:"d/m/Y" }} a {{ condominio_mandato.mandato_fim|date:"d/m/Y" }}
+            {% else %}não definido{% endif %}
+        </p>
+        <p>
+            {% if not condominio_mandato.mandato_fim %}
+            <span class="adm-badge">Não definido</span>
+            {% elif condominio_mandato.mandato_vencido %}
+            <span class="adm-badge adm-badge--inativo">Vencido: o síndico está sem acesso a este condomínio</span>
+            {% elif condominio_mandato.mandato_vencendo %}
+            <span class="adm-badge">Vence em {{ condominio_mandato.dias_para_vencer }} dia(s)</span>
+            {% else %}
+            <span class="adm-badge adm-badge--ativo">Vigente</span>
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="card card--form">
+        <h2>Opção 1: reeleger {{ condominio_mandato.sindico.usuario.nome }}</h2>
+        <p>O síndico continua, e o novo mandato começa onde o anterior terminou.</p>
+        <form method="POST" action="{% url 'gerenciar_mandato' condominio_mandato.id_condominio %}"
+              data-confirmar="true"
+              data-confirmar-titulo="Reeleger síndico"
+              data-confirmar-texto="{{ condominio_mandato.sindico.usuario.nome }} continuará como síndico(a) de {{ condominio_mandato.nome }}. Deseja continuar?">
+            {% csrf_token %}
+            <input type="hidden" name="acao" value="reeleger">
+            <div class="field">
+                <label class="field__label">Novo mandato vai até</label>
+                <input type="date" name="mandato_fim" class="form-control" value="{{ sugestao_mandato_fim }}" required>
+            </div>
+            <button type="submit" class="btn btn--solid">Reeleger</button>
+        </form>
+    </div>
+
+    <div class="card card--form">
+        <h2>Opção 2: trocar o síndico</h2>
+        <p>O síndico atual perde o acesso a este condomínio. O novo mandato começa hoje, e o histórico de solicitações e serviços continua no condomínio.</p>
+        <form method="POST" action="{% url 'gerenciar_mandato' condominio_mandato.id_condominio %}"
+              data-confirmar="true"
+              data-confirmar-titulo="Trocar síndico"
+              data-confirmar-texto="{{ condominio_mandato.sindico.usuario.nome }} perderá o acesso a {{ condominio_mandato.nome }}. Deseja continuar?">
+            {% csrf_token %}
+            <input type="hidden" name="acao" value="trocar">
+            <div class="field">
+                <label class="field__label">Novo síndico</label>
+                <select name="sindico" class="form-control" required>
+                    <option value="">Selecione o síndico</option>
+                    {% for s in sindicos_disponiveis %}
+                    <option value="{{ s.pk }}">{{ s.usuario.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field">
+                <label class="field__label">Mandato vai até</label>
+                <input type="date" name="mandato_fim" class="form-control" value="{{ sugestao_mandato_fim }}" required>
+            </div>
+            <button type="submit" class="btn btn--danger">Trocar síndico</button>
+        </form>
+    </div>
+
+    <a href="{% url 'portal_adm' %}?aba=lista_condominios" class="btn btn--ghost">Voltar</a>
+</section>
+{% endif %}

@@ -1,0 +1,40 @@
+<section class="panel{% if aba_ativa == 'orcamentos' %} is-active{% endif %}" id="tab-orcamentos">
+    <h1 class="panel__title">Meus orçamentos</h1>
+    <p class="panel__subtitle">Os orçamentos que você já enviou e como estão.</p>
+
+    <div class="card">
+        {% if meus_orcamentos %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Solicitação</th>
+                    <th>Condomínio</th>
+                    <th>Valor</th>
+                    <th>Prazo</th>
+                    <th>Status</th>
+                    <th>Enviado em</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for o in meus_orcamentos %}
+                <tr>
+                    <td>{{ o.solicitacao.titulo }}</td>
+                    <td>{{ o.solicitacao.condominio.nome }}</td>
+                    <td>R$ {{ o.valor|floatformat:2 }}</td>
+                    <td>{{ o.prazo_dias }} dia(s)</td>
+                    <td>{{ o.get_status_display }}</td>
+                    <td>{{ o.data_envio|date:"d/m/Y" }}</td>
+                    <td>
+                        <a href="{% url 'prestador_detalhe_solicitacao' o.solicitacao.id_solicitacao %}"
+                           class="btn btn--sm btn--ghost">Ver detalhes</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>Você ainda não enviou nenhum orçamento. Veja as solicitações abertas e envie o primeiro.</p>
+        {% endif %}
+    </div>
+</section>

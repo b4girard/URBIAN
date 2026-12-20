@@ -1,0 +1,18 @@
+<div class="foto-acoes">
+    <form method="POST" action="{% url 'alterar_foto_perfil' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label class="btn btn--sm btn--ghost foto-acoes__escolher">
+            {% if usuario.foto %}Trocar foto{% else %}Adicionar foto{% endif %}
+            <input type="file" name="foto" accept="image/jpeg,image/png,image/webp" hidden data-autosubmit>
+        </label>
+    </form>
+    {% if usuario.foto %}
+    <form method="POST" action="{% url 'remover_foto_perfil' %}"
+          data-confirmar="true"
+          data-confirmar-titulo="Remover foto"
+          data-confirmar-texto="Deseja remover sua foto de perfil?">
+        {% csrf_token %}
+        <button type="submit" class="btn btn--sm btn--danger">Remover foto</button>
+    </form>
+    {% endif %}
+</div>

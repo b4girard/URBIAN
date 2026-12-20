@@ -1,0 +1,74 @@
+<div class="agenda-card" id="proposta-{{ p.id_proposta }}" data-status="{{ p.status }}">
+    <div class="agenda-card__topo">
+        <strong>Agendamento: {{ p.get_assunto_display }}</strong>
+        {% if p.status == 'confirmada' %}
+        <span class="badge badge--green">Agendado</span>
+        {% elif p.status == 'pendente' %}
+        <span class="badge badge--yellow">Aguardando escolha</span>
+        {% elif p.status == 'recusada' %}
+        <span class="badge badge--red">Nenhum horário serve</span>
+        {% else %}
+        <span class="badge badge--gray">Cancelado</span>
+        {% endif %}
+    </div>
+
+    {% if p.status == 'confirmada' %}
+    {% for h in p.horarios.all %}{% if h.escolhido %}
+    <p class="agenda-card__data">{{ h.data_hora|date:"l, d/m/Y" }} às {{ h.data_hora|date:"H:i" }}</p>
+    {% endif %}{% endfor %}
+
+    {% if conversa.aberta %}
+    <form method="POST" action="{% url 'agenda_cancelar' p.id_proposta %}"
+          data-confirmar="true"
+          data-confirmar-titulo="Cancelar agendamento"
+          data-confirmar-texto="O agendamento será cancelado e o prestador poderá propor novos horários. Deseja continuar?">
+        {% csrf_token %}
+        <button type="submit" class="btn btn--sm btn--ghost">Cancelar agendamento</button>
+    </form>
+    {% endif %}
+
+    {% elif p.status == 'pendente' %}
+    {% if papel == 'sindico' and conversa.aberta %}
+    <p class="agenda-card__ajuda">Escolha um dos horários propostos:</p>
+    <div class="agenda-card__opcoes">
+        {% for h in p.horarios.all %}
+        <form method="POST" action="{% url 'agenda_escolher' p.id_proposta %}"
+              data-confirmar="true"
+              data-confirmar-titulo="Confirmar horário"
+              data-confirmar-texto="Agendar para {{ h.data_hora|date:'d/m/Y' }} às {{ h.data_hora|date:'H:i' }}?">
+            {% csrf_token %}
+            <input type="hidden" name="horario_id" value="{{ h.id_horario }}">
+            <button type="submit" class="btn btn--sm btn--solid">{{ h.data_hora|date:"l, d/m" }} às {{ h.data_hora|date:"H:i" }}</button>
+        </form>
+        {% endfor %}
+    </div>
+    <form method="POST" action="{% url 'agenda_recusar' p.id_proposta %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn--sm btn--ghost">Nenhum horário serve</button>
+    </form>
+
+    {% else %}
+    <ul class="agenda-card__lista">
+        {% for h in p.horarios.all %}
+        <li>{{ h.data_hora|date:"l, d/m/Y" }} às {{ h.data_hora|date:"H:i" }}</li>
+        {% endfor %}
+    </ul>
+    {% if papel == 'prestador' and conversa.aberta %}
+    <p class="agenda-card__ajuda">Aguardando o síndico escolher.</p>
+    <form method="POST" action="{% url 'agenda_cancelar' p.id_proposta %}"
+          data-confirmar="true"
+          data-confirmar-titulo="Retirar proposta"
+          data-confirmar-texto="A proposta de horários será retirada. Deseja continuar?">
+        {% csrf_token %}
+        <button type="submit" class="btn btn--sm btn--ghost">Retirar proposta</button>
+    </form>
+    {% endif %}
+    {% endif %}
+
+    {% elif p.status == 'recusada' %}
+    <p class="agenda-card__ajuda">O síndico avisou que nenhum horário serve. Combinem pelo chat e proponha novos horários.</p>
+
+    {% else %}
+    <p class="agenda-card__ajuda">Este agendamento foi cancelado.</p>
+    {% endif %}
+</div>

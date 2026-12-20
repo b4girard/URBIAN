@@ -1,0 +1,56 @@
+<section class="panel{% if aba_ativa == 'lista' %} is-active{% endif %}" id="tab-lista">
+    <h1 class="panel__title">Editar usuário</h1>
+
+    <div class="card card--form">
+        <form method="POST" action="{% url 'editar_usuario' usuario_editado.id_usuario %}">
+            {% csrf_token %}
+
+            <div class="field-row">
+                <div class="field">
+                    <label class="field__label">{{ usuario_form.nome.label }}</label>
+                    {{ usuario_form.nome }}
+                    {% if usuario_form.nome.errors %}
+                    <div class="field__error">{{ usuario_form.nome.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field__label">{{ usuario_form.cpf.label }}</label>
+                    {{ usuario_form.cpf }}
+                    {% if usuario_form.cpf.errors %}
+                    <div class="field__error">{{ usuario_form.cpf.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label class="field__label">{{ usuario_form.e_mail.label }}</label>
+                    {{ usuario_form.e_mail }}
+                    {% if usuario_form.e_mail.errors %}
+                    <div class="field__error">{{ usuario_form.e_mail.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field__label">{{ usuario_form.telefone.label }}</label>
+                    {{ usuario_form.telefone }}
+                    {% if usuario_form.telefone.errors %}
+                    <div class="field__error">{{ usuario_form.telefone.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if tipo_editado == "prestador" %}
+            <div class="field">
+                <label class="field__label">{{ usuario_form.regiao_atuacao.label }}</label>
+                {{ usuario_form.regiao_atuacao }}
+                {% if usuario_form.regiao_atuacao.errors %}
+                <div class="field__error">{{ usuario_form.regiao_atuacao.errors }}</div>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <button type="submit" class="btn btn--solid">Salvar alterações</button>
+            <a href="{% url 'portal_adm' %}?aba=lista" class="btn btn--ghost">Cancelar</a>
+        </form>
+    </div>
+</section>

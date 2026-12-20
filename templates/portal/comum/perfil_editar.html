@@ -1,0 +1,44 @@
+<section class="panel{% if aba_ativa == 'perfil' %} is-active{% endif %}" id="tab-perfil">
+    <h1 class="panel__title">Editar perfil</h1>
+
+    <div class="card card--form">
+        <form method="POST" action="{% url 'editar_perfil' %}">
+            {% csrf_token %}
+
+            <div class="field-row">
+                <div class="field">
+                    <label class="field__label">{{ perfil_form.nome.label }}</label>
+                    {{ perfil_form.nome }}
+                    {% if perfil_form.nome.errors %}
+                    <div class="field__error">{{ perfil_form.nome.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field__label">CPF</label>
+                    <input type="text" class="form-control" value="{{ usuario.cpf }}" disabled>
+                    <small class="field__hint">Somente o administrador pode alterar o CPF.</small>
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label class="field__label">{{ perfil_form.e_mail.label }}</label>
+                    {{ perfil_form.e_mail }}
+                    {% if perfil_form.e_mail.errors %}
+                    <div class="field__error">{{ perfil_form.e_mail.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field__label">{{ perfil_form.telefone.label }}</label>
+                    {{ perfil_form.telefone }}
+                    {% if perfil_form.telefone.errors %}
+                    <div class="field__error">{{ perfil_form.telefone.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn--solid">Salvar alterações</button>
+            <a href="{{ url_voltar }}" class="btn btn--ghost">Cancelar</a>
+        </form>
+    </div>
+</section>

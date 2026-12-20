@@ -1,0 +1,57 @@
+.adm-filtros {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.adm-perfil {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.adm-perfil__foto {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.adm-perfil__foto--inicial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--maroon-100);
+  color: var(--maroon-700);
+  font-family: var(--font-display);
+  font-size: 38px;
+}
+
+.adm-competencia { margin-bottom: 16px; }
+
+.adm-competencia__topo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.adm-competencia__topo small { color: var(--stone); font-weight: 500; }
+
+.adm-competencia__barra {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--cream-dim);
+  overflow: hidden;
+}
+
+.adm-competencia__barra span {
+  display: block;
+  height: 100%;
+  background: var(--maroon-700);
+  border-radius: 999px;
+}

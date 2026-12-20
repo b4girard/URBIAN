@@ -1,0 +1,101 @@
+<section class="panel{% if aba_ativa == 'ajuda' %} is-active{% endif %}" id="tab-ajuda">
+    <h1 class="panel__title">Ajuda</h1>
+    <p class="panel__subtitle">Passo a passo do que você faz no Urbian.</p>
+
+    <div class="ajuda__grade">
+        {% if papel == 'sindico' %}
+        <div class="ajuda__passo"><span class="ajuda__num">1</span><div>
+            <h3>Confira seus condomínios</h3>
+            <p>Em <em>Meus condomínios</em> você edita nome e endereço, escolhe a foto principal e monta o carrossel. O CNPJ só o administrador altera.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">2</span><div>
+            <h3>Encontre um prestador</h3>
+            <p>Em <em>Buscar Prestadores</em>, filtre por nome, categoria ou região e abra o perfil. Guarde os melhores em <em>Favoritos</em>.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">3</span><div>
+            <h3>Peça um orçamento</h3>
+            <p>Em <em>Nova solicitação</em>, escolha o condomínio e a categoria, descreva o serviço e anexe até 5 fotos. Pelo perfil de um prestador, você pode pedir só para ele.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">4</span><div>
+            <h3>Escolha o orçamento</h3>
+            <p>Em <em>Minhas solicitações</em>, veja os orçamentos recebidos e aceite ou recuse. Ao aceitar, o serviço começa e a conversa com o prestador é aberta.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">5</span><div>
+            <h3>Converse e combine o horário</h3>
+            <p>No chat, combine os detalhes. O prestador propõe horários e você escolhe um. Tudo aparece na <em>Agenda</em>.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">6</span><div>
+            <h3>Confirme a conclusão</h3>
+            <p>Quando o prestador marcar como finalizado, em <em>Serviços</em> você confirma ou contesta (o serviço volta para em andamento).</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">7</span><div>
+            <h3>Avalie o prestador</h3>
+            <p>Depois da confirmação, dê notas de 1 a 5 em cada critério, com comentário e fotos. As notas são vistas apenas pela administração.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">8</span><div>
+            <h3>Fique de olho no mandato</h3>
+            <p>Perto do vencimento, aparece um aviso em <em>Meus condomínios</em>. Com o mandato vencido, procure o administrador para renovar.</p>
+        </div></div>
+
+        {% elif papel == 'prestador' %}
+        <div class="ajuda__passo"><span class="ajuda__num">1</span><div>
+            <h3>Escolha suas categorias</h3>
+            <p>Em <em>Minhas categorias</em>, marque os serviços que você faz. Isso define quais solicitações aparecem para você.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">2</span><div>
+            <h3>Veja as solicitações</h3>
+            <p>Em <em>Solicitações</em> aparecem as abertas das suas categorias e as que síndicos enviaram direto para você.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">3</span><div>
+            <h3>Envie seu orçamento</h3>
+            <p>Informe valor, prazo em dias e detalhes. Acompanhe o resultado (enviado, aceito ou recusado) em <em>Meus orçamentos</em>.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">4</span><div>
+            <h3>Converse com o síndico</h3>
+            <p>Com o orçamento aceito, a conversa abre. Clique no nome ou na foto do síndico para ver o perfil dele e do condomínio.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">5</span><div>
+            <h3>Proponha horários</h3>
+            <p>No chat, proponha até 3 horários para a visita ou para a execução. O síndico escolhe, e o combinado vai para a <em>Agenda</em>.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">6</span><div>
+            <h3>Finalize o serviço</h3>
+            <p>Terminou? Em <em>Serviços</em>, marque como finalizado. O síndico confirma a conclusão.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">7</span><div>
+            <h3>Sobre as avaliações</h3>
+            <p>As avaliações dos seus serviços são vistas apenas pela administração do Urbian.</p>
+        </div></div>
+
+        {% elif papel == 'administrador' %}
+        <div class="ajuda__passo"><span class="ajuda__num">1</span><div>
+            <h3>Cadastre usuários</h3>
+            <p>Em <em>Cadastro de usuários</em>, crie administradores, síndicos e prestadores. O sistema envia um e-mail com a senha provisória.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">2</span><div>
+            <h3>Cadastre condomínios</h3>
+            <p>Em <em>Cadastro de condomínios</em>, vincule o síndico responsável e defina o início e o fim do mandato.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">3</span><div>
+            <h3>Gerencie usuários</h3>
+            <p>Em <em>Lista de usuários</em>, filtre por tipo, veja o perfil, edite, ative ou desative. Síndico com condomínios não pode ser excluído.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">4</span><div>
+            <h3>Cuide dos mandatos</h3>
+            <p>Em <em>Lista de condomínios</em>, use os filtros <em>Vencendo</em> e <em>Vencidos</em>. Em <em>Gerenciar mandato</em>, reelege o síndico ou troca por outro.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">5</span><div>
+            <h3>Acompanhe as avaliações</h3>
+            <p>Em <em>Avaliações</em> ficam as notas e os comentários. Só o administrador vê esses dados.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">6</span><div>
+            <h3>Configure avaliação e categorias</h3>
+            <p>Em <em>Modelo de avaliação</em>, defina critérios, comentário e fotos. Em <em>Categorias</em>, cadastre ou desative os tipos de serviço.</p>
+        </div></div>
+        <div class="ajuda__passo"><span class="ajuda__num">7</span><div>
+            <h3>Consulte o arquivo morto</h3>
+            <p>Usuários excluídos ficam no <em>Arquivo morto</em>, guardados para auditoria. Dali você vê o perfil ou restaura.</p>
+        </div></div>
+        {% endif %}
+    </div>
+</section>

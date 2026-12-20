@@ -1,0 +1,210 @@
+<section class="panel{% if aba_ativa == 'solicitacoes' %} is-active{% endif %}" id="tab-solicitacoes">
+
+    {% if solicitacao_detalhe %}
+    {% with s=solicitacao_detalhe %}
+    <h1 class="panel__title">{{ s.titulo }}</h1>
+    <p class="panel__subtitle">
+        <a href="{% url 'portal_prestador' %}?aba=solicitacoes">&larr; Voltar para Solicitações abertas</a>
+    </p>
+
+    <div class="card">
+        <dl class="detail__meta">
+            <div>
+                <dt>Status</dt>
+                <dd>{{ s.get_status_display }}</dd>
+            </div>
+            <div>
+                <dt>Condomínio</dt>
+                <dd>{{ s.condominio.nome }}</dd>
+            </div>
+            <div>
+                <dt>Local</dt>
+                <dd>{{ s.condominio.bairro }}, {{ s.condominio.cidade }}/{{ s.condominio.estado }}</dd>
+            </div>
+            <div>
+                <dt>Categoria</dt>
+                <dd>{{ s.categoria.nome }}</dd>
+            </div>
+            {% if s.prestador_destino_id %}
+            <div>
+                <dt>Origem</dt>
+                <dd>Enviada só para você</dd>
+            </div>
+            {% endif %}
+            <div>
+                <dt>Prazo desejado</dt>
+                <dd>{{ s.prazo_desejado|date:"d/m/Y"|default:"Não informado" }}</dd>
+            </div>
+            <div>
+                <dt>Criada em</dt>
+                <dd>{{ s.data_criacao|date:"d/m/Y H:i" }}</dd>
+            </div>
+        </dl>
+
+        <h3>Descrição</h3>
+        <p class="detail__descricao">{{ s.descricao|linebreaksbr }}</p>
+
+        <h3>Fotos</h3>
+        {% if s.fotos.all %}
+        <div class="detail__fotos">
+            {% for foto in s.fotos.all %}
+            <a href="{{ foto.imagem.url }}" target="_blank">
+                <img src="{{ foto.imagem.url }}" alt="Foto {{ forloop.counter }} de {{ s.titulo }}" loading="lazy">
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>Nenhuma foto anexada.</p>
+        {% endif %}
+    </div>
+
+    <div class="card card--form">
+        <h2>Seu orçamento</h2>
+
+        {% if meu_orcamento %}
+        <dl class="detail__meta">
+            <div>
+                <dt>Valor</dt>
+                <dd>R$ {{ meu_orcamento.valor|floatformat:2 }}</dd>
+            </div>
+            <div>
+                <dt>Prazo</dt>
+                <dd>{{ meu_orcamento.prazo_dias }} dia(s)</dd>
+            </div>
+            <div>
+                <dt>Status</dt>
+                <dd>{{ meu_orcamento.get_status_display }}</dd>
+            </div>
+            <div>
+                <dt>Enviado em</dt>
+                <dd>{{ meu_orcamento.data_envio|date:"d/m/Y H:i" }}</dd>
+            </div>
+        </dl>
+        {% if meu_orcamento.descricao %}
+        <h3>Detalhes</h3>
+        <p class="detail__descricao">{{ meu_orcamento.descricao|linebreaksbr }}</p>
+        {% endif %}
+
+        {% elif s.status == 'aberta' %}
+        <form method="POST" action="{% url 'prestador_enviar_orcamento' s.id_solicitacao %}">
+            {% csrf_token %}
+
+            <div class="field-row">
+                <div class="field">
+                    <label class="field__label">{{ orcamento_form.valor.label }}</label>
+                    {{ orcamento_form.valor }}
+                    {% if orcamento_form.valor.errors %}
+                    <div class="field__error">{{ orcamento_form.valor.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field__label">{{ orcamento_form.prazo_dias.label }}</label>
+                    {{ orcamento_form.prazo_dias }}
+                    {% if orcamento_form.prazo_dias.errors %}
+                    <div class="field__error">{{ orcamento_form.prazo_dias.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="field__label">{{ orcamento_form.descricao.label }}</label>
+                {{ orcamento_form.descricao }}
+                {% if orcamento_form.descricao.errors %}
+                <div class="field__error">{{ orcamento_form.descricao.errors }}</div>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn--solid">Enviar orçamento</button>
+        </form>
+
+        {% else %}
+        <p>Esta solicitação não está mais aberta.</p>
+        {% endif %}
+    </div>
+    {% endwith %}
+
+    {% else %}
+
+    <h1 class="panel__title">Solicitações abertas</h1>
+    <p class="panel__subtitle">Pedidos de serviço nas categorias em que você atua e pedidos enviados diretamente a
+        você.</p>
+
+    <div class="card">
+        {% if categorias_prestador %}
+        <p>
+        <div class="chips">
+            <span class="chips__rotulo">Suas categorias</span>
+            {% for categoria in categorias_prestador %}<span class="chip">{{ categoria.nome }}</span>{% empty %}<a
+                class="chip chip--alerta" href="{% url 'portal_prestador' %}?aba=categorias">Escolher categorias</a>
+        {% endfor %}
+        </div>
+        </p>
+
+        {% if solicitacoes %}
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Título</th>
+                <th>Condomínio</th>
+                <th>Categoria</th>
+                <th>Descrição</th>
+                <th>Fotos</th>
+                <th>Prazo desejado</th>
+                <th>Criada em</th>
+                <th>Orçamento</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for s in solicitacoes %}
+            <tr>
+                <td>
+                    {{ s.titulo }}
+                    {% if s.prestador_destino_id %}<span class="badge badge--blue">Direta</span>{% endif %}
+                </td>
+                <td>{{ s.condominio.nome }} · {{ s.condominio.bairro }}, {{ s.condominio.cidade }}/{{ s.condominio.estado }}
+                </td>
+                <td>{{ s.categoria.nome }}</td>
+                <td>{{ s.descricao|truncatechars:80 }}</td>
+                <td>
+                    {% if s.fotos.all %}
+                    <div class="thumbs">
+                        {% for foto in s.fotos.all %}
+                        <a href="{{ foto.imagem.url }}" target="_blank">
+                            <img src="{{ foto.imagem.url }}" alt="Foto {{ forloop.counter }} de {{ s.titulo }}"
+                                 loading="lazy">
+                        </a>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    —
+                    {% endif %}
+                </td>
+                <td>{{ s.prazo_desejado|date:"d/m/Y"|default:"—" }}</td>
+                <td>{{ s.data_criacao|date:"d/m/Y" }}</td>
+                <td>{% if s.id_solicitacao in ids_orcados %}Enviado{% else %}Pendente{% endif %}</td>
+                <td>
+                    <a href="{% url 'prestador_detalhe_solicitacao' s.id_solicitacao %}"
+                       class="btn btn--sm btn--ghost">Ver detalhes</a>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="vazio">
+            <svg class="vazio__icone" viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+            <h3>Nenhuma solicitação por enquanto</h3>
+            <p>Quando um síndico pedir um serviço nas suas categorias, ele aparece aqui. Quanto mais categorias você atende, mais oportunidades chegam.</p>
+            <a href="{% url 'portal_prestador' %}?aba=categorias" class="btn btn--ghost">Ajustar minhas categorias</a>
+        </div>
+        {% endif %}
+
+        {% else %}
+        <p>Você ainda não escolheu as categorias em que atua. Vá em "Minhas categorias" e marque as suas para ver as
+            solicitações.</p>
+        {% endif %}
+    </div>
+
+    {% endif %}
+</section>

@@ -1,0 +1,32 @@
+<div class="galeria">
+    {% if condominio.foto_principal %}
+    <img class="galeria__principal" src="{{ condominio.foto_principal.url }}" alt="Foto principal de {{ condominio.nome }}">
+    {% else %}
+    <div class="galeria__principal galeria__principal--vazia">Sem foto principal</div>
+    {% endif %}
+
+    {% with fotos=condominio.fotos.all %}
+    {% if fotos %}
+    <div class="galeria__carrossel" data-carrossel>
+        <button type="button" class="galeria__seta" data-carrossel-prev aria-label="Fotos anteriores">&#8249;</button>
+        <div class="galeria__faixa" data-carrossel-faixa>
+            {% for foto in fotos %}
+            <figure class="galeria__item">
+                <img src="{{ foto.imagem.url }}" alt="Foto {{ forloop.counter }} de {{ condominio.nome }}" loading="lazy">
+                {% if pode_editar %}
+                <form method="POST" action="{% url 'sindico_remover_foto_carrossel' condominio.id_condominio foto.id_foto %}"
+                      data-confirmar="true"
+                      data-confirmar-titulo="Remover foto"
+                      data-confirmar-texto="Deseja remover esta foto do carrossel?">
+                    {% csrf_token %}
+                    <button type="submit" class="galeria__remover" aria-label="Remover foto">&times;</button>
+                </form>
+                {% endif %}
+            </figure>
+            {% endfor %}
+        </div>
+        <button type="button" class="galeria__seta" data-carrossel-next aria-label="Próximas fotos">&#8250;</button>
+    </div>
+    {% endif %}
+    {% endwith %}
+</div>

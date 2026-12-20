@@ -1,0 +1,41 @@
+/* Tabela padrão dos painéis. */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.table th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--stone);
+  padding: 0 12px 10px;
+  border-bottom: 1px solid var(--cream-dim);
+}
+
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--cream-dim);
+}
+
+.table tr:last-child td { border-bottom: none; }
+
+@media (max-width: 860px) {
+  .table { display: block; overflow-x: auto; }
+}
+
+.thumbs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.thumbs img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}

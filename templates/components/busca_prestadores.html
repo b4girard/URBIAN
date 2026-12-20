@@ -1,0 +1,26 @@
+<form method="GET" action="{{ acao }}" class="busca">
+    <div class="busca__campo busca__campo--grande">
+        <label for="busca-q">Buscar</label>
+        <input type="search" id="busca-q" name="q" value="{{ filtros.q }}"
+               placeholder="Nome do prestador ou tipo de serviço">
+    </div>
+    <div class="busca__campo">
+        <label for="busca-categoria">Serviço</label>
+        <select id="busca-categoria" name="categoria">
+            <option value="">Todos</option>
+            {% for c in categorias_filtro %}
+            <option value="{{ c.id_categoria }}" {% if filtros.categoria == c.id_categoria|stringformat:"s" %}selected{% endif %}>{{ c.nome }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="busca__campo">
+        <label for="busca-regiao">Região</label>
+        <select id="busca-regiao" name="regiao">
+            <option value="">Todas</option>
+            {% for r in regioes_filtro %}
+            <option value="{{ r }}" {% if filtros.regiao == r %}selected{% endif %}>{{ r }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn--solid">Pesquisar</button>
+</form>

@@ -1,0 +1,30 @@
+.btn {
+  background: transparent;
+  color: var(--maroon-700);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 13.5px;
+  line-height: 1.2;
+  border-radius: 999px;
+  padding: 10px 20px;
+  border: 1.5px solid var(--maroon-700);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn:hover { background: var(--maroon-100); }
+
+button.logout {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-body);
+  text-align: left;
+  width: 100%;
+}
+
+.btn--solid { background: var(--maroon-700); color: var(--cream); }
+.btn--solid:hover { background: var(--maroon-500); }
+.btn--danger { border-color: #B3402F; color: #B3402F; }
+.btn--danger:hover { background: #FBEAE7; }

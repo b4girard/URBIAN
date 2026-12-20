@@ -1,0 +1,22 @@
+:root {
+  --maroon-900: #3F0A16;
+  --maroon-700: #652424;
+  --maroon-500: #A31B37;
+  --maroon-100: #F4E4E7;
+  --cream: #FAF7F2;
+  --cream-dim: #F1ECE3;
+  --ink: #211A18;
+  --stone: #8A7F79;
+  --stone-light: #C9C0B8;
+  --green: #2F7A4B;
+  --green-bg: #E4F2E9;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Manrope", sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+}

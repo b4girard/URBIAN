@@ -1,0 +1,200 @@
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+        radial-gradient(ellipse 60% 50% at 100% 100%, rgba(122, 17, 40, 0.10), rgba(122, 17, 40, 0) 70%),
+        radial-gradient(ellipse 50% 40% at 0 0, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%),
+        var(--cream-dim);
+}
+
+.login-card {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    width: 100%;
+    max-width: 880px;
+    min-height: 520px;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow:
+        0 2px 4px rgba(63, 10, 22, 0.06),
+        0 28px 60px -24px rgba(63, 10, 22, 0.45);
+}
+
+.login-card__form {
+    padding: 48px 46px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-card__logo {
+    display: block;
+    width: 150px;
+    height: auto;
+    margin: 0 0 30px;
+}
+
+.login-card__title {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--maroon-700);
+    padding-bottom: 16px;
+    margin: 0 0 24px;
+    background: linear-gradient(var(--maroon-700), var(--maroon-700)) no-repeat left bottom / 44px 3px;
+}
+
+.login-card__subtitle {
+    font-size: 13.5px;
+    color: var(--stone);
+    margin: -8px 0 24px;
+}
+
+.login-alert {
+    background: var(--maroon-100);
+    color: var(--maroon-700);
+    border: 1px solid rgba(122, 17, 40, 0.35);
+    border-left: 4px solid var(--maroon-700);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin: 0 0 18px;
+}
+
+.login-field {
+    position: relative;
+    margin-bottom: 16px;
+}
+
+.login-field__icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--stone);
+    display: flex;
+    pointer-events: none;
+}
+
+.login-field__input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 14px 14px 42px;
+    border: 1px solid transparent;
+    background: var(--cream-dim);
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    color: var(--ink);
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.login-field__input::placeholder {
+    color: var(--stone);
+}
+
+.login-field__input:hover {
+    border-color: var(--stone-light);
+}
+
+.login-field__input:focus {
+    outline: 2px solid var(--maroon-500);
+    outline-offset: 1px;
+    background: #fff;
+    border-color: transparent;
+}
+
+.login-submit {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 999px;
+    border: none;
+    background: var(--maroon-700);
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 14.5px;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: 0 8px 18px -8px rgba(122, 17, 40, 0.7);
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.login-submit:hover {
+    background: var(--maroon-500);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 22px -10px rgba(122, 17, 40, 0.75);
+}
+
+.login-submit:focus-visible {
+    outline: 2px solid var(--maroon-900);
+    outline-offset: 3px;
+}
+
+.login-card__photo {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--maroon-700);
+}
+
+.login-card__photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 75% 55% at 0 0,
+            rgba(255, 255, 255, 0.55) 0%,
+            rgba(255, 255, 255, 0) 100%),
+        linear-gradient(rgba(163, 27, 55, 0.55), rgba(122, 17, 40, 0.65));
+}
+
+.login-card__photo--esqueci-senha {
+    background-image: url("../img/esqueci_senha_foto.jpg");
+}
+
+.login-card__photo--login {
+    background-image: url("../img/login_foto.jpg");
+}
+
+.login-card__photo--redefinir {
+    background-image: url("../img/login-foto.jpg");
+}
+
+@media (max-width: 640px) {
+    .login-card {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        min-height: 0;
+    }
+
+    .login-card__photo {
+        display: none;
+    }
+
+    .login-card__form {
+        padding: 34px 28px;
+    }
+
+    .login-card__logo {
+        width: 130px;
+        margin-bottom: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.001ms !important;
+    }
+}

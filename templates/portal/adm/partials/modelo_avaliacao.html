@@ -1,0 +1,180 @@
+
+<section class="panel{% if aba_ativa == 'modelo_avaliacao' %} is-active{% endif %}" id="tab-modelo_avaliacao">
+
+    <h1 class="panel__title">Modelo de avaliação</h1>
+    <p class="panel__subtitle">
+        O que você definir aqui vale para todos os síndicos, na hora, ao avaliar um serviço.
+    </p>
+
+    <!-- Itens do formulário -->
+    <div class="card avaliacao-card">
+
+        <div class="avaliacao-card__header">
+            <h2 class="avaliacao-card__title">Itens do formulário</h2>
+            <p class="avaliacao-card__description">
+                Cada item recebe uma nota de 1 a 5. Quem tem número menor aparece primeiro.
+            </p>
+        </div>
+
+        <div class="criterios-lista">
+
+            {% for c in criterios_avaliacao %}
+            <div class="criterio-item">
+
+                <!-- Formulário de edição -->
+                <form method="POST"
+                      action="{% url 'adm_modelo_avaliacao' %}"
+                      class="criterio-item__form">
+
+                    {% csrf_token %}
+                    <input type="hidden" name="acao" value="editar">
+                    <input type="hidden" name="criterio_id" value="{{ c.id_criterio }}">
+
+                    <div class="criterio-item__campos">
+
+                        <div class="criterio-item__ordem">
+                            <label class="criterio-item__label">Ordem</label>
+                            <input type="number"
+                                   name="ordem"
+                                   value="{{ c.ordem }}"
+                                   min="0"
+                                   title="Ordem"
+                                   class="form-control">
+                        </div>
+
+                        <div class="criterio-item__nome">
+                            <label class="criterio-item__label">Nome do item</label>
+                            <input type="text"
+                                   name="nome"
+                                   value="{{ c.nome }}"
+                                   maxlength="60"
+                                   required
+                                   class="form-control">
+                        </div>
+
+                        <button type="submit" class="btn btn--sm btn--ghost criterio-item__salvar">
+                            Salvar
+                        </button>
+
+                    </div>
+                </form>
+
+                <!-- Status e ações -->
+                <div class="criterio-item__status">
+
+                    {% if c.ativo %}
+                    <span class="badge badge--green">Ativo</span>
+                    {% else %}
+                    <span class="badge badge--gray">Desativado</span>
+                    {% endif %}
+
+                    <span class="criterio-item__notas">
+                        {{ c.total_notas }} nota(s)
+                    </span>
+
+                    <form method="POST"
+                          action="{% url 'adm_modelo_avaliacao' %}"
+                          class="criterio-item__alternar"
+                          data-confirmar="true"
+                          data-confirmar-titulo="{% if c.ativo %}Desativar item{% else %}Ativar item{% endif %}"
+                          data-confirmar-texto="{% if c.ativo %}Este item deixa de aparecer nas próximas avaliações. As avaliações já feitas continuam com a nota dele.{% else %}Este item volta a aparecer nas próximas avaliações.{% endif %}">
+
+                        {% csrf_token %}
+                        <input type="hidden" name="acao" value="alternar">
+                        <input type="hidden" name="criterio_id" value="{{ c.id_criterio }}">
+
+                        <button type="submit" class="btn btn--sm btn--ghost">
+                            {% if c.ativo %}Desativar{% else %}Ativar{% endif %}
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <!-- Novo item -->
+        <div class="criterio-novo">
+
+            <h3 class="criterio-novo__title">Novo item</h3>
+
+            <form method="POST"
+                  action="{% url 'adm_modelo_avaliacao' %}"
+                  class="criterio-novo__form">
+
+                {% csrf_token %}
+                <input type="hidden" name="acao" value="criar">
+
+                <div class="criterio-novo__ordem">
+                    <label class="criterio-item__label">Ordem</label>
+                    <input type="number"
+                           name="ordem"
+                           value="0"
+                           min="0"
+                           title="Ordem"
+                           class="form-control">
+                </div>
+
+                <div class="criterio-novo__nome">
+                    <label class="criterio-item__label">Nome do item</label>
+                    <input type="text"
+                           name="nome"
+                           maxlength="60"
+                           required
+                           placeholder="Ex.: Limpeza, Comunicação..."
+                           class="form-control">
+                </div>
+
+                <button type="submit" class="btn btn--solid criterio-novo__botao">
+                    Adicionar
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Opções do formulário -->
+    <div class="card avaliacao-card avaliacao-card--opcoes">
+
+        <div class="avaliacao-card__header">
+            <h2 class="avaliacao-card__title">Opções do formulário</h2>
+            <p class="avaliacao-card__description">
+                Defina quais recursos estarão disponíveis durante a avaliação dos serviços.
+            </p>
+        </div>
+
+        <form method="POST"
+              action="{% url 'adm_modelo_avaliacao' %}"
+              class="avaliacao-opcoes__form">
+
+            {% csrf_token %}
+            <input type="hidden" name="acao" value="config">
+
+            <label class="avaliacao-opcao">
+                <input type="checkbox"
+                       name="pedir_comentario"
+                       {% if config_avaliacao.pedir_comentario %}checked{% endif %}>
+                <span>Mostrar o campo de comentário</span>
+            </label>
+
+            <label class="avaliacao-opcao">
+                <input type="checkbox"
+                       name="permitir_fotos"
+                       {% if config_avaliacao.permitir_fotos %}checked{% endif %}>
+                <span>Permitir o envio de fotos (até 3)</span>
+            </label>
+
+            <button type="submit" class="btn btn--solid avaliacao-opcoes__botao">
+                Salvar opções
+            </button>
+
+        </form>
+
+    </div>
+
+</section>

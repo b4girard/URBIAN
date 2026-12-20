@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Painel administrativo{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/portal/layout.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/profile.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/profile_menu.css' %}">
+<link rel="stylesheet" href="{% static 'css/portal/adm.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/badge.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/detail.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/ajuda.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages/modelo_avaliacao.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/mandato.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages/adm_destaques.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/adm_tabela.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/adm_filtros.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="portal">
+    <aside class="portal__sidebar">
+        <div class="portal__brand">
+            <img
+                class="portal__logo"
+                style="width: 140px; max-width: 140px; height: auto;"
+                src="{% static 'img/logo_newton.png' %}"
+                alt="ADM Newton Braga Chambarelli"
+            >
+            <span class="portal__wordmark">
+                URBIAN
+                <span>Painel administrativo</span>
+            </span>
+        </div>
+
+        <nav class="portal__nav">
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'destaques' or not aba_ativa %} is-active{% endif %}"
+                data-tab="destaques"
+            >
+                Destaques
+            </button>
+
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'cadastro_usuario' %} is-active{% endif %}"
+                data-tab="cadastro_usuario"
+            >
+                Cadastro de usuários
+            </button>
+
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'cadastro_condominio' %} is-active{% endif %}"
+                data-tab="cadastro_condominio"
+            >
+                Cadastro de condomínios
+            </button>
+
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'lista' %} is-active{% endif %}"
+                data-tab="lista"
+                data-recarregar="{% if editando_usuario or usuario_perfil %}{% url 'portal_adm' %}?aba=lista{% endif %}"
+            >
+                Lista de usuários
+            </button>
+
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'lista_condominios' or aba_ativa == 'mandato_condominio' %} is-active{% endif %}"
+                data-tab="lista_condominios"
+                data-recarregar="{% if editando_condominio %}{% url 'portal_adm' %}?aba=lista_condominios{% endif %}"
+            >
+                Lista de condomínios
+            </button>
+
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'avaliacoes' %} is-active{% endif %}"
+                data-tab="avaliacoes"
+            >
+                Avaliações
+            </button>
+
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'modelo_avaliacao' %} is-active{% endif %}"
+                data-tab="modelo_avaliacao"
+            >
+                Modelo de avaliação
+            </button>
+
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'categorias' %} is-active{% endif %}"
+                data-tab="categorias"
+            >
+                Categorias
+            </button>
+
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'arquivo_morto' %} is-active{% endif %}"
+                data-tab="arquivo_morto"
+            >
+                Arquivo morto
+            </button>
+
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'ajuda' %} is-active{% endif %}"
+                data-tab="ajuda"
+            >
+                Ajuda
+            </button>
+        </nav>
+
+        <button
+            type="button"
+            class="logout"
+            id="btn-logout"
+            data-logout-url="{% url 'logout' %}"
+        >
+            Sair
+        </button>
+    </aside>
+
+    <main class="portal__main">
+        <div class="portal__topbar">
+            <div class="portal__profile-menu">
+                <button
+                    type="button"
+                    class="portal__profile-toggle"
+                    id="profile-menu-toggle"
+                    aria-expanded="false"
+                    aria-controls="profile-menu"
+                >
+                    {% include "components/avatar.html" %}
+                </button>
+
+                <div class="portal__profile-dropdown" id="profile-menu" hidden>
+                    <div class="portal__profile-dropdown-info">
+                        {% include "components/avatar.html" %}
+                        <div>
+                            <p class="profile__name">{{ usuario.nome }}</p>
+                            <p class="profile__role">{{ usuario.tipo_rotulo }}</p>
+                        </div>
+                    </div>
+
+                    <div class="portal__profile-dropdown-actions">
+                        <a href="{% url 'portal_adm' %}?aba=perfil" class="btn btn--ghost">Ver perfil</a>
+                        <a href="{% url 'editar_perfil' %}" class="btn btn--ghost">Editar perfil</a>
+                        <a href="{% url 'alterar_senha' %}" class="btn btn--ghost">Alterar senha</a>
+                    </div>
+
+                    {% include "components/foto_perfil_form.html" %}
+                </div>
+            </div>
+        </div>
+
+        {% include "portal/adm/partials/destaques.html" %}
+
+        {% if editando_perfil %}
+            {% include "portal/comum/perfil_editar.html" %}
+        {% elif editando_senha %}
+            {% include "portal/comum/senha_editar.html" %}
+        {% else %}
+            {% include "portal/comum/perfil.html" %}
+        {% endif %}
+
+        {% include "portal/adm/partials/cadastro_usuario.html" %}
+        {% include "portal/adm/partials/cadastro_condominio.html" %}
+
+        {% if editando_usuario %}
+            {% include "portal/adm/partials/usuario_editar.html" %}
+        {% elif usuario_perfil %}
+            {% include "portal/adm/partials/usuario_perfil.html" %}
+        {% else %}
+            {% include "portal/adm/partials/lista_usuarios.html" %}
+        {% endif %}
+
+        {% if editando_condominio %}
+            {% include "portal/adm/partials/condominio_editar.html" %}
+        {% else %}
+            {% include "portal/adm/partials/lista_condominios.html" %}
+        {% endif %}
+
+        {% include "portal/adm/partials/avaliacoes.html" %}
+        {% include "portal/adm/partials/modelo_avaliacao.html" %}
+        {% include "portal/adm/partials/categorias.html" %}
+        {% include "portal/adm/partials/arquivo_morto.html" %}
+        {% include "portal/adm/partials/mandato_gerenciar.html" %}
+        {% include "portal/comum/ajuda.html" with papel="administrador" %}
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/adm_dashboard.js' %}"></script>
+{% endblock %}

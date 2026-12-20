@@ -1,0 +1,25 @@
+<section class="panel{% if aba_ativa == 'categorias' %} is-active{% endif %}" id="tab-categorias">
+    <h1 class="panel__title">Minhas categorias</h1>
+    <p class="panel__subtitle">Marque os tipos de serviço em que você trabalha. Você só vê as solicitações dessas categorias.</p>
+
+    <div class="card card--form">
+        <form method="POST" action="{% url 'prestador_categorias' %}">
+            {% csrf_token %}
+
+            <div class="categorias-grade">
+                {% for opcao in categorias_form.categorias %}
+                <label class="categoria-opcao" for="{{ opcao.id_for_label }}">
+                    {{ opcao.tag }}
+                    <span>{{ opcao.choice_label }}</span>
+                </label>
+                {% endfor %}
+            </div>
+
+            {% if categorias_form.categorias.errors %}
+            <div class="field__error">{{ categorias_form.categorias.errors }}</div>
+            {% endif %}
+
+            <button type="submit" class="btn btn--solid">Salvar categorias</button>
+        </form>
+    </div>
+</section>

@@ -1,0 +1,251 @@
+/* CSS correspondente ao menu do perfil*/
+
+.portal__topbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin: -16px 0 28px;
+}
+
+.portal__profile-menu {
+    position: relative;
+    z-index: 100;
+}
+
+.portal__profile-toggle {
+    width: 46px;
+    height: 46px;
+    padding: 2px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff;
+    border: 1.5px solid var(--maroon-700);
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.portal__profile-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(69, 1, 9, 0.12);
+}
+
+.portal__profile-toggle:focus-visible {
+    outline: 2px solid var(--maroon-700);
+    outline-offset: 3px;
+}
+
+.portal__profile-toggle .profile__avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 16px;
+}
+
+
+
+.portal__profile-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+
+    width: 270px;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+
+    padding: 18px;
+
+    background: #fff;
+    border: 1px solid #eee5dc;
+    border-radius: 14px;
+
+    box-shadow: 0 12px 32px rgba(33, 26, 24, 0.12);
+
+    z-index: 1000;
+
+    animation: profileMenuIn 0.18s ease;
+}
+
+.portal__profile-dropdown[hidden] {
+    display: none !important;
+}
+
+@keyframes profileMenuIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+.portal__profile-dropdown-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding-bottom: 16px;
+    margin-bottom: 10px;
+
+    border-bottom: 1px solid #eee8e2;
+}
+
+.portal__profile-dropdown-info .profile__avatar {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+}
+
+.portal__profile-dropdown-info .profile__name {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+
+    overflow-wrap: anywhere;
+}
+
+.portal__profile-dropdown-info .profile__role {
+    margin: 4px 0 0;
+
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-weight: 700;
+
+    color: var(--stone);
+}
+
+
+.portal__profile-dropdown-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    margin-bottom: 8px;
+
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.portal__profile-dropdown-actions .btn {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 40px;
+
+    box-sizing: border-box;
+
+    padding: 10px 12px;
+
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+
+    color: var(--ink);
+
+    text-align: left;
+    text-decoration: none;
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.portal__profile-dropdown-actions .btn:hover {
+    background: #f8f1f0;
+    color: var(--maroon-700);
+}
+
+
+/*Aba da foto de perfil*/
+
+.portal__profile-dropdown .foto-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    padding-top: 8px;
+    border-top: 1px solid #eee8e2;
+}
+
+.portal__profile-dropdown .foto-acoes form {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.portal__profile-dropdown .foto-acoes .btn {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 40px;
+
+    box-sizing: border-box;
+
+    padding: 10px 12px;
+
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+
+    color: var(--ink);
+
+    text-align: left;
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.portal__profile-dropdown .foto-acoes .btn:hover {
+    background: #f8f1f0;
+    color: var(--maroon-700);
+}
+
+.portal__profile-dropdown .foto-acoes .btn--danger:hover {
+    background: #fbeaea;
+    color: #8b2525;
+}

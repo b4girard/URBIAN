@@ -1,0 +1,145 @@
+<section class="panel{% if aba_ativa == 'servicos' %} is-active{% endif %}" id="tab-servicos">
+
+    {% if servico_avaliar %}
+    {% with sv=servico_avaliar %}
+    <h1 class="panel__title">Avaliar serviço</h1>
+    <p class="panel__subtitle">
+        <a href="{% url 'portal_sindico' %}?aba=servicos">&larr; Voltar para Serviços</a>
+    </p>
+
+    <div class="card card--form">
+        <dl class="detail__meta">
+            <div><dt>Serviço</dt><dd>{{ sv.orcamento.solicitacao.titulo }}</dd></div>
+            <div><dt>Condomínio</dt><dd>{{ sv.orcamento.solicitacao.condominio.nome }}</dd></div>
+            <div><dt>Prestador</dt><dd>{{ sv.orcamento.prestador.usuario.nome }}</dd></div>
+            <div><dt>Concluído em</dt><dd>{{ sv.data_conclusao|date:"d/m/Y" }}</dd></div>
+        </dl>
+
+        {% if avaliacao_form.criterios %}
+        <p>Dê uma nota de 1 (ruim) a 5 (excelente) em cada item.</p>
+        <form method="POST" action="{% url 'sindico_avaliar_servico' sv.id_servico %}" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% for campo in avaliacao_form %}
+            <div class="field">
+                <label class="field__label">{{ campo.label }}</label>
+                {% if campo.name == 'comentario' %}
+                {{ campo }}
+                {% else %}
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    {% for radio in campo %}
+                    <label style="display: flex; align-items: center; gap: 6px;">
+                        {{ radio.tag }} {{ radio.choice_label }}
+                    </label>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% if campo.errors %}
+                <div class="field__error">{{ campo.errors }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            {% if avaliacao_form.permite_fotos %}
+            <div class="field">
+                <label class="field__label">Fotos do serviço (opcional, até 3)</label>
+                <input type="file" name="fotos" accept="image/*" multiple class="form-control">
+                {% for erro in erros_fotos %}
+                <div class="field__error">{{ erro }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <button type="submit" class="btn btn--solid">Enviar avaliação</button>
+            <a href="{% url 'portal_sindico' %}?aba=servicos" class="btn btn--ghost">Cancelar</a>
+        </form>
+        {% else %}
+        <p>O administrador ainda não configurou os itens da avaliação.</p>
+        {% endif %}
+    </div>
+    {% endwith %}
+
+    {% else %}
+
+    <h1 class="panel__title">Serviços</h1>
+    <p class="panel__subtitle">Os serviços dos seus condomínios. Converse com o prestador, confirme a conclusão e avalie.</p>
+
+    <div class="card">
+        {% if servicos %}
+        <div style="overflow-x: auto;">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Serviço</th>
+                    <th>Condomínio</th>
+                    <th>Prestador</th>
+                    <th>Valor</th>
+                    <th>Status</th>
+                    <th>Avaliação</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sv in servicos %}
+                <tr>
+                    <td>{{ sv.orcamento.solicitacao.titulo }}</td>
+                    <td>{{ sv.orcamento.solicitacao.condominio.nome }}</td>
+                    <td>{{ sv.orcamento.prestador.usuario.nome }}</td>
+                    <td>R$ {{ sv.orcamento.valor|floatformat:2 }}</td>
+                    <td>
+                        {% if sv.status == 'concluido' %}
+                        <span class="badge badge--green">Concluído</span>
+                        {% elif sv.status == 'aguardando' %}
+                        <span class="badge badge--yellow">Aguardando sua confirmação</span>
+                        {% else %}
+                        <span class="badge badge--blue">Em andamento</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if sv.avaliacao %}
+                        <span class="badge badge--green">Avaliado</span>
+                        {% elif sv.status == 'concluido' %}
+                        <span class="badge badge--yellow">Aguardando sua avaliação</span>
+                        {% else %}
+                        —
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <a href="{% url 'chat_conversa' sv.id_servico %}?de=servicos"
+                               class="btn btn--sm btn--ghost">{% if sv.status == 'concluido' %}Ver conversa{% else %}Conversar{% endif %}</a>
+
+                            {% if sv.status == 'aguardando' %}
+                            <form method="POST" action="{% url 'sindico_responder_conclusao' sv.id_servico %}"
+                                  data-confirmar="true"
+                                  data-confirmar-titulo="Confirmar conclusão"
+                                  data-confirmar-texto="Confirmar que o serviço foi concluído? A conversa será encerrada e você poderá avaliar o prestador.">
+                                {% csrf_token %}
+                                <input type="hidden" name="acao" value="confirmar">
+                                <button type="submit" class="btn btn--sm btn--solid">Confirmar conclusão</button>
+                            </form>
+                            <form method="POST" action="{% url 'sindico_responder_conclusao' sv.id_servico %}"
+                                  data-confirmar="true"
+                                  data-confirmar-titulo="Serviço ainda não concluído"
+                                  data-confirmar-texto="O serviço voltará para Em andamento e o prestador verá que ele não foi aceito como concluído. Deseja continuar?">
+                                {% csrf_token %}
+                                <input type="hidden" name="acao" value="contestar">
+                                <button type="submit" class="btn btn--sm btn--ghost">Ainda não foi concluído</button>
+                            </form>
+                            {% endif %}
+
+                            {% if sv.status == 'concluido' and not sv.avaliacao %}
+                            <a href="{% url 'sindico_avaliar_servico' sv.id_servico %}" class="btn btn--sm btn--solid">Avaliar</a>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% else %}
+        <p>Ainda não há serviços. Quando você aceitar um orçamento, o serviço aparece aqui.</p>
+        {% endif %}
+    </div>
+
+    {% endif %}
+</section>

@@ -1,0 +1,28 @@
+<section class="panel{% if aba_ativa == 'perfil' %} is-active{% endif %}" id="tab-perfil">
+    <h1 class="panel__title">Perfil</h1>
+
+    <div class="card profile">
+        {% include "components/avatar.html" %}
+        <div class="profile__info">
+            <p class="profile__name">{{ usuario.nome }}</p>
+            <p class="profile__role">{{ usuario.tipo_rotulo }}</p>
+            <dl class="profile__meta">
+                <div>
+                    <dt>E-mail</dt>
+                    <dd>{{ usuario.e_mail }}</dd>
+                </div>
+                <div>
+                    <dt>Telefone</dt>
+                    <dd>{{ usuario.telefone_formatado }}</dd>
+                </div>
+            </dl>
+            <div class="profile__actions">
+                <div class="profile__buttons">
+                    <a href="{% url 'editar_perfil' %}" class="btn btn--ghost">Editar perfil</a>
+                    <a href="{% url 'alterar_senha' %}" class="btn btn--ghost">Alterar senha</a>
+                </div>
+                {% include "components/foto_perfil_form.html" %}
+            </div>
+        </div>
+    </div>
+</section>

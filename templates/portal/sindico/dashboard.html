@@ -1,0 +1,327 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Painel do síndico{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/portal/layout.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/profile.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/profile_menu.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/table.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/detail.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/badge.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/ajuda.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/estados.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages/solicitacao.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/mandato.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="portal">
+
+    <aside class="portal__sidebar">
+        <div class="portal__brand">
+            <img
+                class="portal__logo"
+                style="width: 140px; max-width: 140px; height: auto;"
+                src="{% static 'img/logo_newton.png' %}"
+                alt="ADM Newton Braga Chambarelli"
+            >
+            <span class="portal__wordmark">
+                URBIAN
+                <span>Painel do síndico</span>
+            </span>
+        </div>
+
+        <nav class="portal__nav">
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'condominios' or aba_ativa == 'editar_condominio' %} is-active{% endif %}"
+                data-tab="condominios"
+            >
+                Meus condomínios
+            </button>
+
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'nova_solicitacao' %} is-active{% endif %}"
+                data-tab="nova_solicitacao"
+            >
+                Nova solicitação
+            </button>
+
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'solicitacoes' %} is-active{% endif %}"
+                data-tab="solicitacoes"
+            >
+                Minhas solicitações
+            </button>
+
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'servicos' or destaque_nav == 'servicos' %} is-active{% endif %}"
+                data-tab="servicos"
+            >
+                Serviços
+            </button>
+
+            <a
+                href="{% url 'sindico_prestadores' %}"
+                class="portal__nav-item{% if aba_ativa == 'prestadores' %} is-active{% endif %}"
+            >
+                Buscar Prestadores
+            </a>
+
+            <a
+                href="{% url 'sindico_favoritos' %}"
+                class="portal__nav-item{% if aba_ativa == 'favoritos' %} is-active{% endif %}"
+            >
+                Favoritos
+            </a>
+
+            <a
+                href="{% url 'chat_lista' %}"
+                class="portal__nav-item{% if aba_ativa == 'conversas' or destaque_nav == 'conversas' %} is-active{% endif %}"
+            >
+                Conversas
+            </a>
+
+            <a
+                href="{% url 'agenda_calendario' %}"
+                class="portal__nav-item{% if aba_ativa == 'agenda' or destaque_nav == 'agenda' %} is-active{% endif %}"
+            >
+                Agenda
+            </a>
+
+            <button
+                type="button"
+                class="portal__nav-item{% if aba_ativa == 'ajuda' %} is-active{% endif %}"
+                data-tab="ajuda"
+            >
+                Ajuda
+            </button>
+        </nav>
+
+        <button
+            type="button"
+            class="logout"
+            id="btn-logout"
+            data-logout-url="{% url 'logout' %}"
+        >
+            Sair
+        </button>
+    </aside>
+
+    <main class="portal__main">
+
+        <div class="portal__topbar">
+            <div class="portal__profile-menu">
+                <button
+                    type="button"
+                    class="portal__profile-toggle"
+                    id="profile-menu-toggle"
+                    aria-expanded="false"
+                    aria-controls="profile-menu"
+                >
+                    {% include "components/avatar.html" %}
+                </button>
+
+                <div class="portal__profile-dropdown" id="profile-menu" hidden>
+                    <div class="portal__profile-dropdown-info">
+                        {% include "components/avatar.html" %}
+                        <div>
+                            <p class="profile__name">{{ usuario.nome }}</p>
+                            <p class="profile__role">{{ usuario.tipo_rotulo }}</p>
+                        </div>
+                    </div>
+
+                    <div class="portal__profile-dropdown-actions">
+                        <a href="{% url 'portal_sindico' %}?aba=perfil" class="btn btn--ghost">Ver perfil</a>
+                        <a href="{% url 'editar_perfil' %}" class="btn btn--ghost">Editar perfil</a>
+                        <a href="{% url 'alterar_senha' %}" class="btn btn--ghost">Alterar senha</a>
+                    </div>
+
+                    {% include "components/foto_perfil_form.html" %}
+                </div>
+            </div>
+        </div>
+
+        <section
+            class="panel{% if aba_ativa == 'condominios' %} is-active{% endif %}"
+            id="tab-condominios"
+        >
+            <h1 class="panel__title">Meus condomínios</h1>
+
+            {% for c in condominios_vencidos %}
+            <div class="aviso-mandato aviso-mandato--vencido">
+                O mandato do condomínio <strong>{{ c.nome }}</strong> venceu em {{ c.mandato_fim|date:"d/m/Y" }}.
+                O acesso foi bloqueado. Procure o administrador para a renovação.
+            </div>
+            {% endfor %}
+
+            {% for c in condominios_vencendo %}
+            <div class="aviso-mandato">
+                O mandato do condomínio <strong>{{ c.nome }}</strong> vence em {{ c.dias_para_vencer }} dia(s)
+                ({{ c.mandato_fim|date:"d/m/Y" }}).
+            </div>
+            {% endfor %}
+
+            <p class="panel__subtitle">
+                Edite os dados, escolha a foto principal e monte o carrossel de fotos de cada condomínio.
+            </p>
+
+            {% for condominio in condominios %}
+            <div class="card">
+                <h2 class="condo-card__titulo">{{ condominio.nome }}</h2>
+
+                <p class="condo-card__endereco">
+                    {{ condominio.logradouro }}, {{ condominio.numero }}
+                    {% if condominio.complemento %} - {{ condominio.complemento }}{% endif %}
+                    · {{ condominio.bairro }}
+                    · {{ condominio.cidade }}/{{ condominio.estado }}
+                </p>
+
+                <a
+                    href="{% url 'sindico_editar_condominio' condominio.id_condominio %}"
+                    class="btn btn--sm btn--ghost"
+                >
+                    Editar dados
+                </a>
+
+                {% include "components/galeria_condominio.html" with condominio=condominio pode_editar=True %}
+
+                <div class="condo-card__acoes">
+                    <h3>Foto principal</h3>
+
+                    <div class="foto-acoes">
+                        <form
+                            method="POST"
+                            enctype="multipart/form-data"
+                            action="{% url 'sindico_foto_principal' condominio.id_condominio %}"
+                        >
+                            {% csrf_token %}
+                            <label class="btn btn--sm btn--ghost foto-acoes__escolher">
+                                {% if condominio.foto_principal %}
+                                    Trocar foto principal
+                                {% else %}
+                                    Adicionar foto principal
+                                {% endif %}
+                                <input
+                                    type="file"
+                                    name="foto_principal"
+                                    accept="image/jpeg,image/png,image/webp"
+                                    hidden
+                                    data-autosubmit
+                                >
+                            </label>
+                        </form>
+
+                        {% if condominio.foto_principal %}
+                        <form
+                            method="POST"
+                            action="{% url 'sindico_remover_foto_principal' condominio.id_condominio %}"
+                            data-confirmar="true"
+                            data-confirmar-titulo="Remover foto principal"
+                            data-confirmar-texto="Deseja remover a foto principal de {{ condominio.nome }}?"
+                        >
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn--sm btn--danger">
+                                Remover
+                            </button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="condo-card__acoes">
+                    <h3>Carrossel</h3>
+
+                    <p class="condo-card__dica">
+                        Até {{ max_fotos_carrossel }} fotos (JPG, PNG ou WEBP, máx. 5 MB cada).
+                        Dá para escolher várias de uma vez.
+                    </p>
+
+                    <div class="foto-acoes">
+                        <form
+                            method="POST"
+                            enctype="multipart/form-data"
+                            action="{% url 'sindico_adicionar_fotos_carrossel' condominio.id_condominio %}"
+                        >
+                            {% csrf_token %}
+                            <label class="btn btn--sm btn--ghost foto-acoes__escolher">
+                                Adicionar fotos ao carrossel
+                                <input
+                                    type="file"
+                                    name="imagem"
+                                    accept="image/jpeg,image/png,image/webp"
+                                    multiple
+                                    hidden
+                                    data-autosubmit
+                                >
+                            </label>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="card">
+                <div class="vazio">
+                    <svg
+                        class="vazio__icone"
+                        viewBox="0 0 24 24"
+                        width="52"
+                        height="52"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M3 21h18"/>
+                        <path d="M5 21V7l8-4v18"/>
+                        <path d="M19 21V11l-6-4"/>
+                        <path d="M9 9v.01"/>
+                        <path d="M9 12v.01"/>
+                        <path d="M9 15v.01"/>
+                        <path d="M9 18v.01"/>
+                    </svg>
+
+                    <h3>Nenhum condomínio por aqui</h3>
+                    <p>
+                        Os condomínios são cadastrados pelo administrador.
+                        Se o seu já foi cadastrado e não aparece, o mandato pode ter vencido:
+                        procure o administrador para a renovação.
+                    </p>
+                </div>
+            </div>
+            {% endfor %}
+        </section>
+
+        {% include "portal/sindico/partials/nova_solicitacao.html" %}
+        {% include "portal/sindico/partials/solicitacoes.html" %}
+        {% include "portal/sindico/partials/servicos.html" %}
+        {% include "portal/sindico/partials/prestadores.html" %}
+        {% include "portal/sindico/partials/condominio_editar.html" %}
+
+        {% if editando_perfil %}
+            {% include "portal/comum/perfil_editar.html" %}
+        {% elif editando_senha %}
+            {% include "portal/comum/senha_editar.html" %}
+        {% else %}
+            {% include "portal/comum/perfil.html" %}
+        {% endif %}
+
+        {% include "portal/comum/chat.html" %}
+        {% include "portal/comum/agenda.html" %}
+        {% include "portal/comum/conversas.html" %}
+        {% include "portal/sindico/partials/favoritos.html" %}
+        {% include "portal/comum/ajuda.html" with papel="sindico" %}
+
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/sindico.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,223 @@
+/*css da aba de modelos de avaliação do painel administrativo*/
+
+#tab-modelo_avaliacao .avaliacao-card {
+    padding: 32px;
+}
+
+#tab-modelo_avaliacao .avaliacao-card--opcoes {
+    margin-top: 16px;
+}
+
+#tab-modelo_avaliacao .avaliacao-card__header {
+    margin-bottom: 26px;
+}
+
+#tab-modelo_avaliacao .avaliacao-card__title {
+    margin: 0 0 10px;
+    font-family: var(--font-body);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+#tab-modelo_avaliacao .avaliacao-card__description {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--stone);
+}
+
+
+#tab-modelo_avaliacao .criterios-lista {
+    display: flex;
+    flex-direction: column;
+}
+
+#tab-modelo_avaliacao .criterio-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee8e2;
+}
+
+#tab-modelo_avaliacao .criterio-item:first-child {
+    padding-top: 0;
+}
+
+#tab-modelo_avaliacao .criterio-item__form {
+    min-width: 0;
+    margin: 0;
+}
+
+#tab-modelo_avaliacao .criterio-item__campos {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 12px;
+}
+
+#tab-modelo_avaliacao .criterio-item__ordem,
+#tab-modelo_avaliacao .criterio-item__nome,
+#tab-modelo_avaliacao .criterio-novo__ordem,
+#tab-modelo_avaliacao .criterio-novo__nome {
+    min-width: 0;
+}
+
+#tab-modelo_avaliacao .criterio-item__label {
+    display: block;
+    margin-bottom: 7px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--stone);
+}
+
+#tab-modelo_avaliacao .criterio-item .form-control,
+#tab-modelo_avaliacao .criterio-novo .form-control {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--ink);
+    background: #fdfbf8;
+    border: 1px solid #e8dfd5;
+    border-radius: 9px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#tab-modelo_avaliacao .criterio-item .form-control:focus,
+#tab-modelo_avaliacao .criterio-novo .form-control:focus {
+    outline: none;
+    border-color: var(--maroon-700);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(69, 1, 9, 0.08);
+}
+
+
+#tab-modelo_avaliacao .criterio-item__salvar {
+    white-space: nowrap;
+}
+
+#tab-modelo_avaliacao .criterio-item__status {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#tab-modelo_avaliacao .criterio-item__notas {
+    font-size: 13px;
+    color: var(--stone);
+    white-space: nowrap;
+}
+
+#tab-modelo_avaliacao .criterio-item__alternar {
+    margin: 0;
+}
+
+#tab-modelo_avaliacao .criterio-novo {
+    margin-top: 28px;
+    padding-top: 26px;
+    border-top: 1px solid #eee8e2;
+}
+
+#tab-modelo_avaliacao .criterio-novo__title {
+    margin: 0 0 18px;
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+#tab-modelo_avaliacao .criterio-novo__form {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 12px;
+}
+
+#tab-modelo_avaliacao .criterio-novo__botao {
+    white-space: nowrap;
+}
+
+
+#tab-modelo_avaliacao .avaliacao-opcoes__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#tab-modelo_avaliacao .avaliacao-opcao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #fdfbf8;
+    border: 1px solid #eee8e2;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--ink);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+#tab-modelo_avaliacao .avaliacao-opcao:hover {
+    border-color: #d8c9b8;
+    background: #faf6f1;
+}
+
+#tab-modelo_avaliacao .avaliacao-opcao input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--maroon-700);
+    flex-shrink: 0;
+}
+
+#tab-modelo_avaliacao .avaliacao-opcoes__botao {
+    align-self: flex-start;
+}
+
+@media (max-width: 1100px) {
+
+    #tab-modelo_avaliacao .criterio-item {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    #tab-modelo_avaliacao .criterio-item__status {
+        justify-content: flex-start;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    #tab-modelo_avaliacao .avaliacao-card {
+        padding: 22px 18px;
+    }
+
+    #tab-modelo_avaliacao .criterio-item__campos,
+    #tab-modelo_avaliacao .criterio-novo__form {
+        grid-template-columns: 1fr;
+    }
+
+    #tab-modelo_avaliacao .criterio-item__salvar,
+    #tab-modelo_avaliacao .criterio-novo__botao {
+        width: 100%;
+    }
+
+    #tab-modelo_avaliacao .criterio-item__status {
+        gap: 10px;
+    }
+
+    #tab-modelo_avaliacao .avaliacao-opcoes__botao {
+        width: 100%;
+    }
+}
